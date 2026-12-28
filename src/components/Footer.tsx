@@ -123,11 +123,6 @@ export default function Footer({
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/admin/login" className="hover:text-saffron-light transition-colors">
-                {t(lang, 'adminPanel')}
-              </Link>
-            </li>
           </ul>
         </div>
 

@@ -167,12 +167,6 @@ export default function Header({
                 </Link>
               );
             })}
-            <Link
-              href="/admin/login"
-              className="ml-auto px-3.5 py-3 text-sm font-semibold text-slate-400 hover:text-navy-800 transition-colors"
-            >
-              {t(lang, 'adminLogin')}
-            </Link>
           </nav>
 
           {/* Desktop controls — the language toggle and admissions
@@ -222,13 +216,6 @@ export default function Header({
                 {t(lang, item.key)}
               </Link>
             ))}
-            <Link
-              href="/admin/login"
-              onClick={() => setOpen(false)}
-              className="block px-6 py-3 font-semibold text-slate-400"
-            >
-              {t(lang, 'adminLogin')}
-            </Link>
           </nav>
         )}
       </div>
