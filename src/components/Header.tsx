@@ -138,31 +138,31 @@ export default function Header({
           the logo, the school name, the language toggle and the menu
           icon in one thin strip. On desktop it carries the main
           navigation plus the language toggle and admissions button. */}
-      <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-soft border-t border-slate-100">
+      <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-soft border-t border-slate-100 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2">
           {/* Mobile brand */}
           <Link href="/" className="flex items-center gap-2 min-w-0 flex-1 py-2 lg:hidden">
             {logoMark('w-7 h-7 rounded-lg', 'text-[11px]')}
-            <span className="font-display font-bold text-[13px] leading-tight text-navy-900">
+            <span className="font-display font-bold text-[13px] leading-tight text-navy-900 truncate">
               {schoolName}
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex flex-wrap items-center flex-1">
+          <nav className="hidden lg:flex flex-nowrap items-center flex-1 min-w-0 overflow-x-auto">
             {nav.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3.5 py-3 text-sm font-semibold transition-colors ${
+                  className={`relative px-2.5 xl:px-3.5 py-3 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors ${
                     active ? 'text-navy-800' : 'text-slate-600 hover:text-navy-800'
                   }`}
                 >
                   {t(lang, item.key)}
                   {active && (
-                    <span className="absolute inset-x-3.5 bottom-0 h-[2.5px] rounded-full bg-saffron" />
+                    <span className="absolute inset-x-2.5 xl:inset-x-3.5 bottom-0 h-[2.5px] rounded-full bg-saffron" />
                   )}
                 </Link>
               );
@@ -176,7 +176,7 @@ export default function Header({
             {pageVisible(settings, 'admissions') && (
               <Link
                 href="/admissions"
-                className="inline-block rounded-full bg-saffron hover:bg-saffron-light text-navy-950 font-bold text-sm px-5 py-2.5 shadow-soft transition-all hover:-translate-y-0.5"
+                className="inline-block whitespace-nowrap rounded-full bg-saffron hover:bg-saffron-light text-navy-950 font-bold text-[13px] xl:text-sm px-4 xl:px-5 py-2.5 shadow-soft transition-all hover:-translate-y-0.5"
               >
                 {t(lang, 'admissionsOpen')}
               </Link>
@@ -203,7 +203,7 @@ export default function Header({
 
         {/* Mobile nav dropdown */}
         {open && (
-          <nav className="lg:hidden border-t border-slate-100 bg-white max-h-[70vh] overflow-y-auto">
+          <nav className="lg:hidden absolute inset-x-0 top-full border-t border-slate-100 bg-white shadow-card max-h-[70vh] overflow-y-auto">
             {nav.map((item) => (
               <Link
                 key={item.href}

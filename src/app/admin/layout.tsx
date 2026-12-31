@@ -71,7 +71,7 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 font-body text-slate-800 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-slate-100 font-body text-slate-800 flex flex-col lg:flex-row relative">
       {/* Mobile top bar */}
       <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
         <span className="font-display font-bold text-navy-900">School CMS</span>
@@ -86,7 +86,7 @@ export default function AdminLayout({
 
       {/* Sidebar */}
       <aside
-        className={`bg-white border-r border-slate-200 lg:w-64 shrink-0 lg:min-h-screen lg:sticky lg:top-0 flex-col ${
+        className={`bg-white border-r border-slate-200 lg:w-64 shrink-0 lg:min-h-screen lg:sticky lg:top-0 flex-col max-lg:absolute max-lg:inset-x-0 max-lg:top-[53px] max-lg:z-20 max-lg:shadow-card max-lg:max-h-[calc(100vh-53px)] max-lg:overflow-y-auto ${
           menuOpen ? 'flex' : 'hidden'
         } lg:flex`}
       >
