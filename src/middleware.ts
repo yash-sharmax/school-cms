@@ -37,7 +37,8 @@ export async function middleware(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     const isLoginPage = request.nextUrl.pathname === '/admin/login';
-    if (!user && !isLoginPage) {
+    const isPublicAdminPage = ['/admin/login', '/admin/forgot-password', '/admin/reset-password'].includes(request.nextUrl.pathname);
+    if (!user && !isPublicAdminPage) {
       const url = request.nextUrl.clone();
       url.pathname = '/admin/login';
       return NextResponse.redirect(url);
@@ -50,7 +51,7 @@ export async function middleware(request: NextRequest) {
   } catch {
     // Auth check failed (e.g. Supabase not configured) — let the login
     // page handle it; never break the public site.
-    if (request.nextUrl.pathname !== '/admin/login') {
+    if (!['/admin/login', '/admin/forgot-password', '/admin/reset-password'].includes(request.nextUrl.pathname)) {
       const url = request.nextUrl.clone();
       url.pathname = '/admin/login';
       return NextResponse.redirect(url);

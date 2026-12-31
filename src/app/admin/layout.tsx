@@ -46,7 +46,7 @@ export default function AdminLayout({
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (pathname === '/admin/login') {
+    if (['/admin/login','/admin/forgot-password','/admin/reset-password'].includes(pathname)) {
       setReady(true);
       return;
     }
@@ -66,7 +66,7 @@ export default function AdminLayout({
     router.replace('/admin/login');
   }
 
-  if (pathname === '/admin/login') {
+  if (['/admin/login','/admin/forgot-password','/admin/reset-password'].includes(pathname)) {
     return <div className="min-h-screen bg-navy-950 font-body">{children}</div>;
   }
 

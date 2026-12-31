@@ -83,7 +83,10 @@ export default function AdminLoginPage() {
         >
           {loading ? 'Checking…' : 'Login →'}
         </button>
-        <a href="/" className="block text-center text-sm font-semibold text-navy-700 mt-4 hover:underline">
+        <a href="/admin/forgot-password" className="block text-center text-sm font-semibold text-navy-700 mt-4 hover:underline">
+          Forgot password?
+        </a>
+        <a href="/" className="block text-center text-sm font-semibold text-navy-700 mt-2 hover:underline">
           ← Back to website
         </a>
       </form>
