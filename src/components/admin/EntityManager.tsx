@@ -1,6 +1,6 @@
 'use client';
 
-import { Loader2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
@@ -68,6 +68,8 @@ export default function EntityManager({
   // confirmation, and the row currently being deleted.
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [movingId, setMovingId] = useState<string | null>(null);
+  const reorderable = orderBy === 'sort_order';
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -75,7 +77,8 @@ export default function EntityManager({
     const { data, error } = await supabase
       .from(table)
       .select('*')
-      .order(orderBy, { ascending: orderBy === 'sort_order' });
+      .order(orderBy, { ascending: orderBy === 'sort_order' })
+      .order('created_at', { ascending: true });
     if (!error && data) setRows(data as Record<string, unknown>[]);
     setLoading(false);
   }, [table, orderBy]);
@@ -92,6 +95,7 @@ export default function EntityManager({
       }
       if (f.hindiKey && init[f.hindiKey] === undefined) init[f.hindiKey] = '';
     });
+    if (reorderable) init.sort_order = rows.length + 1;
     setForm(init);
     setMsg('');
   }
@@ -127,6 +131,34 @@ export default function EntityManager({
       setMsg('Saved.');
       setForm(null);
       load();
+    }
+  }
+
+
+  async function move(index: number, dir: -1 | 1) {
+    const target = index + dir;
+    if (target < 0 || target >= rows.length || movingId) return;
+    const next = [...rows];
+    [next[index], next[target]] = [next[target], next[index]];
+    // Renumber the whole list 1..n so duplicate/zero orders can never
+    // make the sequence look stuck again.
+    const renumbered: Record<string, unknown>[] = next.map((r, i) => ({ ...r, sort_order: i + 1 }));
+    setRows(renumbered);
+    setMovingId(String(rows[index].id));
+    setMsg('');
+    const supabase = getBrowserClient();
+    const results = await Promise.all(
+      renumbered
+        .filter((r, i) => Number(rows.find((o) => o.id === r.id)?.sort_order) !== i + 1)
+        .map((r) => supabase.from(table).update({ sort_order: r.sort_order }).eq('id', r.id as string)),
+    );
+    setMovingId(null);
+    const failed = results.find((r) => r.error);
+    if (failed?.error) {
+      setMsg(`Could not change order: ${failed.error.message}`);
+      load();
+    } else {
+      setMsg('Order updated.');
     }
   }
 
@@ -301,6 +333,13 @@ export default function EntityManager({
         </button>
       </div>
 
+      {reorderable && rows.length > 1 && (
+        <p className="text-sm text-slate-500 mb-4">
+          Sequence badalne ke liye har naam ke saamne wale <strong>↑ ↓</strong> button
+          use karein — naya order turant save ho jata hai aur website par wahi dikhta hai.
+        </p>
+      )}
+
       {form && (
         <form
           onSubmit={save}
@@ -355,11 +394,38 @@ export default function EntityManager({
         </div>
       ) : (
         <ul className="space-y-2.5">
-          {rows.map((row) => (
+          {rows.map((row, index) => (
             <li
               key={String(row.id)}
               className="bg-white rounded-lg border border-slate-200 px-4 py-3 flex items-center gap-3 hover:border-navy-200 hover:shadow-soft transition"
             >
+              {reorderable && (
+                <span className="flex items-center gap-1 shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-navy-50 text-navy-800 text-sm font-bold flex items-center justify-center">
+                    {index + 1}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Move up"
+                    title="Upar karein"
+                    disabled={index === 0 || movingId !== null}
+                    onClick={() => move(index, -1)}
+                    className="w-8 h-8 rounded-lg border border-slate-300 text-slate-600 flex items-center justify-center hover:bg-slate-50 disabled:opacity-30 transition-colors"
+                  >
+                    <ArrowUp className="w-4 h-4" aria-hidden />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Move down"
+                    title="Neeche karein"
+                    disabled={index === rows.length - 1 || movingId !== null}
+                    onClick={() => move(index, 1)}
+                    className="w-8 h-8 rounded-lg border border-slate-300 text-slate-600 flex items-center justify-center hover:bg-slate-50 disabled:opacity-30 transition-colors"
+                  >
+                    <ArrowDown className="w-4 h-4" aria-hidden />
+                  </button>
+                </span>
+              )}
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-slate-800 truncate">{listLabel(row)}</p>
                 {listSub && (

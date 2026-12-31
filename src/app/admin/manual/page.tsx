@@ -10,7 +10,7 @@ const SECTIONS = [
   { id: 'news', title: 'News' },
   { id: 'events', title: 'Events' },
   { id: 'gallery', title: 'Gallery — Bulk Upload & Videos' },
-  { id: 'teachers', title: 'Teachers' },
+  { id: 'teachers', title: 'Faculty' },
   { id: 'facilities', title: 'Facilities' },
   { id: 'page-content', title: 'Page Content' },
   { id: 'enquiries', title: 'Enquiries' },
@@ -270,11 +270,11 @@ export default function AdminManualPage() {
           </How>
         </Section>
 
-        <Section id="teachers" title="Teachers">
+        <Section id="teachers" title="Faculty">
           <Controls publicPage="the Faculty page and the faculty preview on the homepage." />
           <How>
             <li>Add each teacher with name, role (Principal, PGT Hindi, TGT Maths…), subject, qualification and a photo.</li>
-            <li>Use <strong>Order</strong> to list the Principal first, then senior teachers.</li>
+            <li>Sequence badalne ke liye Faculty list me har naam ke saamne <strong>↑ ↓</strong> button dabayein — Principal ko sabse upar (1) rakhein. Order field me number likh kar bhi badal sakte hain.</li>
             <li>Names are never translated; role, subject and qualification have Hindi fields.</li>
             <li>Untick <strong>Show on website</strong> for staff who have left, instead of deleting them.</li>
           </How>

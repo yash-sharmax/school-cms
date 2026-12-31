@@ -27,7 +27,7 @@ const MENU: { href: string; label: string; Icon: LucideIcon }[] = [
   { href: '/admin/news', label: 'News', Icon: Newspaper },
   { href: '/admin/events', label: 'Events', Icon: CalendarDays },
   { href: '/admin/gallery', label: 'Gallery', Icon: Images },
-  { href: '/admin/teachers', label: 'Teachers', Icon: GraduationCap },
+  { href: '/admin/teachers', label: 'Faculty', Icon: GraduationCap },
   { href: '/admin/facilities', label: 'Facilities', Icon: School },
   { href: '/admin/pages', label: 'Page Content', Icon: FileText },
   { href: '/admin/enquiries', label: 'Enquiries', Icon: Mail },

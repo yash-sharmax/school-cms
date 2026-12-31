@@ -20,7 +20,7 @@ const CARDS: { table: string; label: string; href: string; Icon: LucideIcon }[] 
   { table: 'news', label: 'News Stories', href: '/admin/news', Icon: Newspaper },
   { table: 'events', label: 'Events', href: '/admin/events', Icon: CalendarDays },
   { table: 'gallery_images', label: 'Gallery Photos', href: '/admin/gallery', Icon: Camera },
-  { table: 'teachers', label: 'Teachers', href: '/admin/teachers', Icon: GraduationCap },
+  { table: 'teachers', label: 'Faculty', href: '/admin/teachers', Icon: GraduationCap },
   { table: 'facilities', label: 'Facilities', href: '/admin/facilities', Icon: School },
   { table: 'enquiries', label: 'Enquiries', href: '/admin/enquiries', Icon: Mail },
   { table: 'hero_slides', label: 'Hero Slides', href: '/admin/hero', Icon: Images },
