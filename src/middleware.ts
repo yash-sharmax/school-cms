@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { isAdminEmail } from '@/lib/admin';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase/config';
 
 // Protects every /admin route (except the login page itself) and keeps the
@@ -43,7 +44,14 @@ export async function middleware(request: NextRequest) {
       url.pathname = '/admin/login';
       return NextResponse.redirect(url);
     }
-    if (user && isLoginPage) {
+    // Authenticated is NOT enough: only allowlisted admin emails enter.
+    if (user && !isAdminEmail(user.email) && !isPublicAdminPage) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/admin/login';
+      url.searchParams.set('error', 'not-admin');
+      return NextResponse.redirect(url);
+    }
+    if (user && isAdminEmail(user.email) && isLoginPage) {
       const url = request.nextUrl.clone();
       url.pathname = '/admin';
       return NextResponse.redirect(url);

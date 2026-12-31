@@ -1,53 +1,17 @@
-import {
-  BookOpen,
-  Drama,
-  FlaskConical,
-  Microscope,
-  Monitor,
-  Music,
-  Rocket,
-  School,
-  Trophy,
-  Wrench,
-  type LucideIcon,
-} from 'lucide-react';
+import { Mark } from './marks';
 
-// Facility icons are stored as short KEYS (chosen from a list in the
-// admin panel). Rows saved before this change may still hold a legacy
-// emoji in the icon column — those are mapped to the same icons here,
-// so no emoji ever reaches the rendered page.
-const ICONS: Record<string, LucideIcon> = {
-  school: School,
-  sports: Trophy,
-  science: FlaskConical,
-  lab: Microscope,
-  innovation: Rocket,
-  vocational: Wrench,
-  computer: Monitor,
-  library: BookOpen,
-  arts: Drama,
-  music: Music,
-  // Legacy emoji values (old admin free-text field / old seed data)
-  '🏫': School,
-  '🏃': Trophy,
-  '⚽': Trophy,
-  '🔬': FlaskConical,
-  '🧪': FlaskConical,
-  '🚀': Rocket,
-  '🛠️': Wrench,
-  '🛠': Wrench,
-  '💻': Monitor,
-  '🖥️': Monitor,
-  '🖥': Monitor,
-  '📚': BookOpen,
-  '🎭': Drama,
-  '🎵': Music,
+// Facility icons are stored as short KEYS (chosen in the admin panel).
+// Legacy emoji values map to the same hand-drawn marks.
+const KEYS: Record<string, string> = {
+  school: 'school', sports: 'sports', science: 'science', lab: 'lab',
+  innovation: 'innovation', vocational: 'vocational', computer: 'computer',
+  library: 'library', arts: 'arts', music: 'music',
+  '🏫': 'school', '🏃': 'sports', '⚽': 'sports', '🔬': 'lab', '🧪': 'science',
+  '🚀': 'innovation', '🛠️': 'vocational', '🛠': 'vocational', '💻': 'computer',
+  '🖥️': 'computer', '🖥': 'computer', '📚': 'library', '🎭': 'arts', '🎵': 'music',
 };
 
-/** The named choices offered in the admin Facilities form. */
-export const FACILITY_ICON_KEYS = Object.keys(ICONS).filter((k) =>
-  /^[a-z]+$/.test(k)
-);
+export const FACILITY_ICON_KEYS = Object.keys(KEYS).filter((k) => /^[a-z]+$/.test(k));
 
 export default function FacilityIcon({
   icon,
@@ -56,6 +20,5 @@ export default function FacilityIcon({
   icon?: string | null;
   className?: string;
 }) {
-  const Icon = ICONS[(icon || '').trim()] || School;
-  return <Icon className={className} aria-hidden />;
+  return <Mark name={KEYS[(icon || '').trim()] || 'school'} className={className} />;
 }

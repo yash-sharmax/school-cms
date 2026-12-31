@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react';
+import { Mark } from '@/components/marks';
 import Image from 'next/image';
 import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
@@ -57,7 +57,7 @@ export default async function EventsPage() {
             {formatDate(ev.event_date, l)}
             {ev.location && (
               <span className="inline-flex items-center gap-1">
-                • <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden /> {ev.location}
+                • <Mark name="mapPin" className="w-3.5 h-3.5 shrink-0" /> {ev.location}
               </span>
             )}
           </p>

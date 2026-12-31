@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { AdminMark } from '@/components/admin/marks';
@@ -57,11 +59,8 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
         {CARDS.map((c) => (
-          <Link
-            key={c.table}
-            href={c.href}
-            className="bg-white rounded-xl border border-slate-200 shadow-card p-5 hover:-translate-y-0.5 hover:shadow-lift transition"
-          >
+          <Card key={c.table} className="transition hover:-translate-y-0.5 hover:shadow-lift">
+          <Link href={c.href} className="block p-5">
             <span className="text-navy-700"><AdminMark label={c.mark} className="w-8 h-8" /></span>
             <p className="font-display font-black text-3xl mt-2">
               {counts[c.table] === undefined || counts[c.table] === null
@@ -70,10 +69,11 @@ export default function AdminDashboard() {
             </p>
             <p className="font-medium text-slate-400 text-sm">{c.label}</p>
           </Link>
+          </Card>
         ))}
       </div>
 
-      <div className="mt-8 bg-navy-900 text-white p-6 rounded-xl shadow-card">
+      <Card className="mt-8 bg-navy-900 text-white p-6 ring-navy-800">
         <h2 className="font-display font-bold text-xl text-saffron-light">
           Getting started
         </h2>
@@ -96,7 +96,7 @@ export default function AdminDashboard() {
             translation tools.
           </li>
         </ol>
-      </div>
+      </Card>
     </div>
   );
 }

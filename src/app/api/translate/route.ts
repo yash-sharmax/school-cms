@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isAdminEmail } from '@/lib/admin';
 import { getServerClient } from '@/lib/supabase/server';
 import { translatePlain } from '@/lib/translate-server';
 
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) {
+    if (!user || !isAdminEmail(user.email)) {
       return NextResponse.json(
         { error: 'Login required. Only an administrator can use auto-translate.' },
         { status: 401 }
@@ -36,6 +37,14 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: 'Send { "text": "..." } or { "texts": ["...", "..."] }.' },
         { status: 400 }
+      );
+    }
+    const totalChars =
+      (single?.length || 0) + (list || []).reduce((n, t) => n + t.length, 0);
+    if (totalChars > 20000) {
+      return NextResponse.json(
+        { error: 'Text is too long to translate in one request.' },
+        { status: 413 }
       );
     }
     if (list && list.length > 20) {

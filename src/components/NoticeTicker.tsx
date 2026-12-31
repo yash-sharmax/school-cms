@@ -1,6 +1,6 @@
 'use client';
 
-import { Pin } from 'lucide-react';
+import { Mark } from './marks';
 import Link from 'next/link';
 import { pick, t, type Lang } from '@/lib/i18n';
 import type { Notice } from '@/lib/types';
@@ -28,7 +28,7 @@ export default function NoticeTicker({
               className="mx-6 text-sm font-medium text-white/90 hover:text-saffron-light transition-colors"
             >
               {n.is_pinned ? (
-                <Pin className="inline w-3.5 h-3.5 -mt-0.5 mr-1.5 text-saffron-light" aria-hidden />
+                <span className="inline-block align-[-2px] mr-1.5 text-saffron-light"><Mark name="pin" className="w-3.5 h-3.5" /></span>
               ) : (
                 '• '
               )}

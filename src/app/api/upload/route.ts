@@ -1,5 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { NextResponse } from 'next/server';
+import { isAdminEmail } from '@/lib/admin';
 import { getServerClient } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) {
+    if (!user || !isAdminEmail(user.email)) {
       return NextResponse.json(
         { error: 'Login required. Only an administrator can upload media.' },
         { status: 401 }
@@ -36,8 +37,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No file was received.' }, { status: 400 });
     }
 
-    const isVideo = file.type.startsWith('video/');
-    const isImage = file.type.startsWith('image/');
+    // Strict allowlist (no SVG — it can carry script; no exotic types).
+    const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+    const VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quicktime'];
+    const isVideo = VIDEO_TYPES.includes(file.type);
+    const isImage = IMAGE_TYPES.includes(file.type);
     if (!isImage && !isVideo) {
       return NextResponse.json(
         { error: 'Only image and video files can be uploaded.' },

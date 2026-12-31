@@ -1,6 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 // Single media upload box used inside admin forms. Uploads go through
 // /api/upload (admin session + Cloudinary); pasting a direct URL also
@@ -64,25 +67,25 @@ export default function ImageUpload({
             />
           )}
           <div>
-            <button
+            <Button
               type="button"
               onClick={() => onChange('')}
               className="text-sm text-clay font-semibold mt-1.5 hover:underline"
             >
               Remove
-            </button>
+            </Button>
           </div>
         </div>
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
-        <button
+        <Button
           type="button"
           disabled={busy}
           onClick={() => fileRef.current?.click()}
           className="rounded-lg bg-navy-700 text-white font-semibold px-4 py-2 text-sm hover:bg-navy-800 disabled:opacity-60 transition-colors"
         >
           {busy ? 'Uploading…' : video ? 'Upload video' : 'Upload image'}
-        </button>
+        </Button>
         <input
           ref={fileRef}
           type="file"
@@ -99,7 +102,7 @@ export default function ImageUpload({
           {status}
         </p>
       )}
-      <input
+      <Input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="…or paste a direct URL here"

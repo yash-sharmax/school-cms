@@ -1,4 +1,4 @@
-import { GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
+import { Mark } from '@/components/marks';
 import ContactForm from '@/components/ContactForm';
 import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
@@ -30,7 +30,7 @@ export default async function ContactPage() {
             </h2>
             <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed">
               <li className="flex items-start gap-2">
-                <MapPin className="w-5 h-5 mt-0.5 shrink-0 text-saffron-light" aria-hidden />
+                <span className="text-saffron-light mt-0.5 shrink-0"><Mark name="mapPin" className="w-5 h-5" /></span>
                 <span>
                   {settings.address}, {settings.city}, {settings.state}
                   {settings.pincode ? ` — ${settings.pincode}` : ''}
@@ -39,19 +39,19 @@ export default async function ContactPage() {
               {settings.phone && (
                 <li>
                   <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-2 hover:text-saffron-light transition-colors">
-                    <Phone className="w-4 h-4 shrink-0 text-saffron-light" aria-hidden /> {settings.phone}
+                    <span className="text-saffron-light shrink-0"><Mark name="phone" className="w-4 h-4" /></span> {settings.phone}
                   </a>
                 </li>
               )}
               {settings.email && (
                 <li>
                   <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2 hover:text-saffron-light transition-colors">
-                    <Mail className="w-4 h-4 shrink-0 text-saffron-light" aria-hidden /> {settings.email}
+                    <span className="text-saffron-light shrink-0"><Mark name="mail" className="w-4 h-4" /></span> {settings.email}
                   </a>
                 </li>
               )}
               <li className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 shrink-0 text-saffron-light" aria-hidden /> {settings.board_name}
+                <span className="text-saffron-light shrink-0"><Mark name="gradCap" className="w-4 h-4" /></span> {settings.board_name}
               </li>
               <li className="text-white/60 text-sm">{settings.affiliation}</li>
             </ul>

@@ -1,4 +1,5 @@
 import PageShell from '@/components/PageShell';
+import { sanitizeCmsHtml } from '@/lib/sanitize';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getPageContent, getSettings, pageVisible } from '@/lib/data';
 import { pick, t } from '@/lib/i18n';
@@ -38,7 +39,7 @@ export default async function AboutPage() {
       <div className="grid lg:grid-cols-12 gap-10">
         <div
           className="lg:col-span-8 cms-body text-[17px] text-slate-600"
-          dangerouslySetInnerHTML={{ __html: body }}
+          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(body) }}
         />
         {facts.length > 0 && (
           <aside className="lg:col-span-4">

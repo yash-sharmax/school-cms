@@ -1,4 +1,5 @@
 import PageShell from '@/components/PageShell';
+import { sanitizeCmsHtml } from '@/lib/sanitize';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getPageContent, getSettings, pageVisible } from '@/lib/data';
 import { pick, t } from '@/lib/i18n';
@@ -29,7 +30,7 @@ export default async function AcademicsPage() {
     >
       <div
         className="cms-body text-[17px] text-slate-600 max-w-4xl"
-        dangerouslySetInnerHTML={{ __html: pick(lang, page.body, page.body_hi) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(pick(lang, page.body, page.body_hi)) }}
       />
     </PageShell>
   );

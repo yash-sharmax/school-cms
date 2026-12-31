@@ -1,9 +1,11 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { AdminMark, FilmMark } from './marks';
 import { getBrowserClient } from '@/lib/supabase/browser';
-import { adminInputCls } from './EntityManager';
 
 interface QueueItem {
   id: number;
@@ -128,45 +130,45 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
           <label className="block text-sm font-semibold text-slate-700 mb-1.5">
             Caption for this batch (optional)
           </label>
-          <input
+          <Input
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder="e.g. Annual Day 2026"
-            className={adminInputCls}
+            
           />
         </div>
         <div>
           <label className="block text-sm font-semibold text-slate-700 mb-1.5">
             Caption in Hindi (optional)
           </label>
-          <input
+          <Input
             value={captionHi}
             onChange={(e) => setCaptionHi(e.target.value)}
             placeholder="हिंदी कैप्शन (वैकल्पिक)"
-            className={adminInputCls}
+            
           />
         </div>
         <div>
           <label className="block text-sm font-semibold text-slate-700 mb-1.5">
             Category
           </label>
-          <input
+          <Input
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="Campus / Sports / Events / Academics"
-            className={adminInputCls}
+            
           />
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mt-4">
-        <button
+        <Button
           type="button"
           onClick={() => fileRef.current?.click()}
           className="rounded-lg font-semibold px-4 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
         >
           Choose files…
-        </button>
+        </Button>
         <input
           ref={fileRef}
           type="file"
@@ -175,26 +177,25 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
           className="hidden"
           onChange={pick}
         />
-        <button
+        <Button
           type="button"
           disabled={running || queue.length === 0 || doneCount === queue.length}
           onClick={uploadAll}
-          className="rounded-lg bg-navy-700 hover:bg-navy-800 text-white font-semibold px-5 py-2.5 disabled:opacity-50 transition-colors"
         >
           {running
             ? 'Uploading…'
             : queue.length > 0
               ? `Upload ${queue.length - doneCount} file(s)`
               : 'Upload'}
-        </button>
+        </Button>
         {queue.length > 0 && !running && (
-          <button
+          <Button
             type="button"
             onClick={() => setQueue([])}
             className="font-semibold text-sm text-slate-500 hover:underline"
           >
             Clear list
-          </button>
+          </Button>
         )}
         {queue.length > 0 && (
           <span className="text-sm text-slate-500">

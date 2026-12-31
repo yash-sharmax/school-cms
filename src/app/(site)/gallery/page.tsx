@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import GalleryGrid from '@/components/GalleryGrid';
 import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getGallery, getSettings, pageVisible } from '@/lib/data';
@@ -28,42 +28,17 @@ export default async function GalleryPage() {
             <span className="inline-block h-px w-8 bg-saffron" />
             {cat}
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-            {gallery
+          <GalleryGrid
+            items={gallery
               .filter((g) => g.category === cat)
-              .map((g) => {
-                const caption = pick(lang, g.caption, g.caption_hi);
-                return (
-                  <figure
-                    key={g.id}
-                    className="relative group overflow-hidden rounded-2xl shadow-card bg-navy-950"
-                  >
-                    {g.media_type === 'video' ? (
-                      // eslint-disable-next-line jsx-a11y/media-has-caption
-                      <video
-                        src={g.image_url}
-                        controls
-                        preload="metadata"
-                        className="w-full h-52 object-cover"
-                      />
-                    ) : (
-                      <Image
-                        src={g.image_url}
-                        alt={caption}
-                        width={700}
-                        height={520}
-                        className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                    )}
-                    {caption && (
-                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-sm font-semibold px-4 pt-10 pb-3.5 pointer-events-none">
-                        {caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                );
-              })}
-          </div>
+              .map((g) => ({
+                id: g.id,
+                url: g.image_url,
+                caption: pick(lang, g.caption, g.caption_hi),
+                mediaType: g.media_type,
+                category: cat,
+              }))}
+          />
         </div>
       ))}
       {gallery.length === 0 && (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sanitizeCmsHtml } from '@/lib/sanitize';
 import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getPageContent, getSettings, pageVisible } from '@/lib/data';
@@ -31,7 +32,7 @@ export default async function AdmissionsPage() {
       <div className="grid lg:grid-cols-12 gap-10">
         <div
           className="lg:col-span-8 cms-body text-[17px] text-slate-600"
-          dangerouslySetInnerHTML={{ __html: pick(lang, page.body, page.body_hi) }}
+          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(pick(lang, page.body, page.body_hi)) }}
         />
         <aside className="lg:col-span-4">
           <div className="rounded-2xl bg-saffron p-7 shadow-card lg:sticky lg:top-40">

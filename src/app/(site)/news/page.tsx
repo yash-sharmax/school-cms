@@ -1,4 +1,4 @@
-import { Newspaper, Pin } from 'lucide-react';
+import { Mark } from '@/components/marks';
 import Image from 'next/image';
 import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
@@ -37,7 +37,7 @@ export default async function NewsPage() {
         {/* Notices column */}
         <div className="lg:col-span-5">
           <h2 className="font-display font-bold text-2xl text-navy-900 mb-6 flex items-center gap-2.5">
-            <Pin className="w-6 h-6 text-saffron-dark shrink-0" aria-hidden /> {t(lang, 'noticeBoard')}
+            <span className="text-saffron-dark shrink-0"><Mark name="pin" className="w-6 h-6" /></span> {t(lang, 'noticeBoard')}
           </h2>
           <ul className="space-y-3.5">
             {notices.map((n) => (
@@ -47,7 +47,7 @@ export default async function NewsPage() {
               >
                 <p className="font-bold leading-snug">
                   {n.is_pinned && (
-                    <Pin className="inline w-4 h-4 -mt-0.5 mr-1.5 text-clay" aria-hidden />
+                    <span className="inline-block align-[-2px] mr-1.5 text-clay"><Mark name="pin" className="w-4 h-4" /></span>
                   )}
                   {pick(lang, n.title, n.title_hi)}
                 </p>
@@ -83,7 +83,7 @@ export default async function NewsPage() {
         {/* News column */}
         <div className="lg:col-span-7">
           <h2 className="font-display font-bold text-2xl text-navy-900 mb-6 flex items-center gap-2.5">
-            <Newspaper className="w-6 h-6 text-saffron-dark shrink-0" aria-hidden /> {t(lang, 'newsStoriesTitle')}
+            <span className="text-saffron-dark shrink-0"><Mark name="newspaper" className="w-6 h-6" /></span> {t(lang, 'newsStoriesTitle')}
           </h2>
           <div className="space-y-6">
             {news.map((item) => (

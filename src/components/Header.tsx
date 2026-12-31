@@ -3,9 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { pick, t, type Lang, type UiKey } from '@/lib/i18n';
 import { pageVisible } from '@/lib/visibility';
+import { Button } from './ui/button';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from './ui/sheet';
 import type { SiteSettings } from '@/lib/types';
 
 const NAV: { href: string; slug: string; key: UiKey }[] = [
@@ -58,10 +60,6 @@ export default function Header({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [open]);
 
   const nav = NAV.filter(
     (item) => item.slug === 'home' || pageVisible(settings, item.slug)
@@ -194,61 +192,35 @@ export default function Header({
           <div className="hidden lg:flex items-center gap-2.5 shrink-0 py-1.5">
             {langToggle}
             {pageVisible(settings, 'admissions') && (
-              <Link
-                href="/admissions"
-                className="inline-block whitespace-nowrap rounded-full bg-saffron hover:bg-saffron-light text-navy-950 font-bold text-[13px] xl:text-sm px-4 xl:px-5 py-2.5 shadow-soft transition-all hover:-translate-y-0.5"
-              >
-                {t(lang, 'admissionsOpen')}
-              </Link>
+              <Button asChild variant="saffron" size="sm" className="text-[13px] xl:text-sm">
+                <Link href="/admissions">{t(lang, 'admissionsOpen')}</Link>
+              </Button>
             )}
           </div>
 
           {/* Mobile controls — separate from the name block */}
           <div className="ml-auto flex items-center gap-2 py-1.5 shrink-0 lg:hidden">
             {langToggle}
-            <button
-              onClick={() => setOpen(!open)}
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white p-2.5"
-              aria-label="Toggle menu"
-              aria-expanded={open}
-            >
-              {open ? (
-                <CloseMark className="w-5 h-5" />
-              ) : (
-                <MenuMark className="w-5 h-5" />
-              )}
-            </button>
+            <Button type="button" variant="outline" size="icon" onClick={() => setOpen(true)}
+              aria-label="Open menu" aria-expanded={open} className="bg-white">
+              <MenuMark className="w-5 h-5" />
+            </Button>
           </div>
         </div>
 
       </div>
 
-      {/* Mobile side panel — slides in from the left over a dimmed page */}
-      <div className={`lg:hidden fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
-        <button
-          type="button"
-          aria-label="Close menu"
-          tabIndex={open ? 0 : -1}
-          onClick={() => setOpen(false)}
-          className={`absolute inset-0 bg-navy-950/55 backdrop-blur-[2px] transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
-        />
-        <aside
-          className={`absolute inset-y-0 left-0 w-[84%] max-w-[320px] bg-white shadow-[24px_0_50px_-20px_rgba(6,25,52,0.45)] flex flex-col transition-transform duration-300 ease-out ${open ? 'translate-x-0' : '-translate-x-full'}`}
-        >
-          <div className="flex items-center gap-2.5 px-5 py-4 border-b border-slate-100">
+      {/* Mobile side panel — shadcn Sheet, slides in from the left */}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent aria-describedby={undefined}>
+          <SheetHeader>
             {logoMark('w-9 h-9 rounded-lg', 'text-xs')}
-            <span className="font-display font-bold text-[15px] leading-tight text-navy-900 flex-1 min-w-0">
-              {schoolName}
-            </span>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="rounded-full border border-slate-300 p-2 shrink-0"
-            >
+            <SheetTitle className="flex-1 min-w-0">{schoolName}</SheetTitle>
+            <Button type="button" variant="outline" size="icon" onClick={() => setOpen(false)}
+              aria-label="Close menu" className="h-9 w-9 shrink-0">
               <CloseMark className="w-[18px] h-[18px]" />
-            </button>
-          </div>
+            </Button>
+          </SheetHeader>
           <nav className="flex-1 overflow-y-auto px-3 py-3">
             {nav.map((item) => {
               const active = pathname === item.href;
@@ -279,8 +251,8 @@ export default function Header({
               </a>
             )}
           </div>
-        </aside>
-      </div>
+        </SheetContent>
+      </Sheet>
     </>
   );
 }

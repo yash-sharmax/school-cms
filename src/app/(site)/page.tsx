@@ -1,4 +1,5 @@
-import { FileText, Mail, MapPin, Phone, Pin } from 'lucide-react';
+import GalleryGrid from '@/components/GalleryGrid';
+import { Mark } from '@/components/marks';
 import Image from 'next/image';
 import Link from 'next/link';
 import FacilityIcon from '@/components/FacilityIcon';
@@ -103,9 +104,9 @@ export default async function HomePage() {
                       <div className="flex items-start gap-3">
                         <span className="leading-none mt-0.5 shrink-0">
                           {n.is_pinned ? (
-                            <Pin className="w-5 h-5 text-saffron-dark" aria-hidden />
+                            <span className="text-saffron-dark"><Mark name="pin" className="w-5 h-5" /></span>
                           ) : (
-                            <FileText className="w-5 h-5 text-navy-600" aria-hidden />
+                            <span className="text-navy-600"><Mark name="file" className="w-5 h-5" /></span>
                           )}
                         </span>
                         <div className="min-w-0">
@@ -213,7 +214,7 @@ export default async function HomePage() {
                   </p>
                   {ev.location && (
                     <p className="text-xs font-semibold text-navy-700 mt-2.5 flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden /> {ev.location}
+                      <Mark name="mapPin" className="w-3.5 h-3.5 shrink-0" /> {ev.location}
                     </p>
                   )}
                 </div>
@@ -264,37 +265,17 @@ export default async function HomePage() {
             linkHref={pageVisible(s, 'gallery') ? '/gallery' : undefined}
             linkLabel={t(lang, 'fullGallery')}
           />
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            {gallery.map((g) => (
-              <figure
-                key={g.id}
-                className="relative group overflow-hidden rounded-2xl shadow-card bg-navy-950"
-              >
-                {g.media_type === 'video' ? (
-                  // eslint-disable-next-line jsx-a11y/media-has-caption
-                  <video
-                    src={g.image_url}
-                    controls
-                    preload="metadata"
-                    className="w-full h-52 sm:h-60 object-cover"
-                  />
-                ) : (
-                  <Image
-                    src={g.image_url}
-                    alt={pick(lang, g.caption, g.caption_hi)}
-                    width={800}
-                    height={600}
-                    className="w-full h-52 sm:h-60 object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                )}
-                {pick(lang, g.caption, g.caption_hi) && (
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-sm font-semibold px-4 pt-10 pb-3.5 pointer-events-none">
-                    {pick(lang, g.caption, g.caption_hi)}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
+          <GalleryGrid
+            columnsClass="grid-cols-2 md:grid-cols-3"
+            tileClass="h-52 sm:h-60"
+            items={gallery.map((g) => ({
+              id: g.id,
+              url: g.image_url,
+              caption: pick(lang, g.caption, g.caption_hi),
+              mediaType: g.media_type,
+              category: g.category,
+            }))}
+          />
         </section>
       )}
 
@@ -352,7 +333,7 @@ export default async function HomePage() {
               {t(lang, 'findTheSchool')}
             </h2>
             <p className="mt-5 text-slate-600 leading-relaxed text-[17px] flex items-start gap-2">
-              <MapPin className="w-5 h-5 mt-1 shrink-0 text-navy-700" aria-hidden />
+              <span className="text-navy-700 mt-1 shrink-0"><Mark name="mapPin" className="w-5 h-5" /></span>
               <span>
                 {settings.address}, {settings.city}, {settings.state}
                 {settings.pincode ? ` — ${settings.pincode}` : ''}
@@ -361,14 +342,14 @@ export default async function HomePage() {
             {settings.phone && (
               <p className="mt-2.5 font-semibold">
                 <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-2 hover:text-navy-800 transition-colors">
-                  <Phone className="w-4 h-4 shrink-0 text-navy-700" aria-hidden /> {settings.phone}
+                  <span className="text-navy-700 shrink-0"><Mark name="phone" className="w-4 h-4" /></span> {settings.phone}
                 </a>
               </p>
             )}
             {settings.email && (
               <p className="mt-1.5 font-semibold">
                 <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2 hover:text-navy-800 transition-colors">
-                  <Mail className="w-4 h-4 shrink-0 text-navy-700" aria-hidden /> {settings.email}
+                  <span className="text-navy-700 shrink-0"><Mark name="mail" className="w-4 h-4" /></span> {settings.email}
                 </a>
               </p>
             )}

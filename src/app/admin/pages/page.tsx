@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { adminInputCls } from '@/components/admin/EntityManager';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
 
@@ -107,7 +109,7 @@ export default function AdminPagesPage() {
 
       <div className="flex flex-wrap gap-2 mb-6">
         {PAGES.map((p) => (
-          <button
+          <Button
             key={p.slug}
             onClick={() => setSlug(p.slug)}
             className={`rounded-lg font-semibold px-4 py-2 transition-colors ${
@@ -117,7 +119,7 @@ export default function AdminPagesPage() {
             }`}
           >
             {p.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -132,17 +134,17 @@ export default function AdminPagesPage() {
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Page Title
             </label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} className={adminInputCls} />
+            <Input value={title} onChange={(e) => setTitle(e.target.value)}  />
           </div>
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Page Body (HTML allowed)
             </label>
-            <textarea
+            <Textarea
               rows={14}
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              className={`${adminInputCls} font-mono text-sm leading-relaxed`}
+              className="font-mono text-sm"
             />
           </div>
 
@@ -152,20 +154,19 @@ export default function AdminPagesPage() {
                 <label className="block text-sm font-semibold text-slate-700">
                   Page Title (Hindi)
                 </label>
-                <button
+                <Button
                   type="button"
                   disabled={translating === 'title'}
                   onClick={autoTranslateTitle}
-                  className="shrink-0 rounded-md bg-navy-700 text-white text-xs font-semibold px-3 py-1.5 hover:bg-navy-800 disabled:opacity-60 transition-colors"
                 >
                   {translating === 'title' ? 'Translating…' : 'Auto-translate from English'}
-                </button>
+                </Button>
               </div>
-              <input
+              <Input
                 value={titleHi}
                 onChange={(e) => setTitleHi(e.target.value)}
                 placeholder="Hindi title (optional — English is shown if left blank)"
-                className={adminInputCls}
+                
               />
             </div>
             <div>
@@ -173,21 +174,20 @@ export default function AdminPagesPage() {
                 <label className="block text-sm font-semibold text-slate-700">
                   Page Body (Hindi, HTML allowed)
                 </label>
-                <button
+                <Button
                   type="button"
                   disabled={translating === 'body'}
                   onClick={autoTranslateBody}
-                  className="shrink-0 rounded-md bg-navy-700 text-white text-xs font-semibold px-3 py-1.5 hover:bg-navy-800 disabled:opacity-60 transition-colors"
                 >
                   {translating === 'body' ? 'Translating…' : 'Auto-translate from English'}
-                </button>
+                </Button>
               </div>
-              <textarea
+              <Textarea
                 rows={10}
                 value={bodyHi}
                 onChange={(e) => setBodyHi(e.target.value)}
                 placeholder="Hindi body (optional — English is shown if left blank)"
-                className={`${adminInputCls} font-mono text-sm leading-relaxed`}
+                className="font-mono text-sm"
               />
               <p className="text-xs text-slate-400 mt-1.5">
                 Hindi text is auto-generated and fully editable — always review
@@ -198,13 +198,12 @@ export default function AdminPagesPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button
+            <Button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-navy-700 hover:bg-navy-800 text-white font-semibold px-6 py-2.5 disabled:opacity-60 transition-colors"
             >
               {saving ? 'Saving…' : 'Save Page'}
-            </button>
+            </Button>
             {msg && <p className="font-semibold text-sm text-slate-600">{msg}</p>}
           </div>
         </form>

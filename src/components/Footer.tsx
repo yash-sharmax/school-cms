@@ -1,10 +1,10 @@
-import { GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
+import { Mark } from './marks';
 import Link from 'next/link';
 import { externalHref, pageVisible } from '@/lib/data';
 import { pick, t, type Lang } from '@/lib/i18n';
 import type { SiteSettings } from '@/lib/types';
 
-// Social brand marks — lucide no longer ships brand icons, so these are
+// Social brand marks — hand-drawn, like every other mark on the site; these are
 // small hand-drawn inline SVGs in the same stroke/fill style.
 function FacebookIcon({ className = 'w-[18px] h-[18px]' }: { className?: string }) {
   return (
@@ -132,7 +132,7 @@ export default function Footer({
           </h4>
           <ul className="space-y-3 text-sm text-white/70 leading-relaxed">
             <li className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-saffron-light" aria-hidden />
+              <span className="text-saffron-light mt-0.5 shrink-0"><Mark name="mapPin" className="w-4 h-4" /></span>
               <span>
                 {settings.address}, {settings.city}, {settings.state}
                 {settings.pincode ? ` — ${settings.pincode}` : ''}
@@ -141,19 +141,19 @@ export default function Footer({
             {settings.phone && (
               <li>
                 <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-2 hover:text-saffron-light transition-colors">
-                  <Phone className="w-4 h-4 shrink-0 text-saffron-light" aria-hidden /> {settings.phone}
+                  <span className="text-saffron-light shrink-0"><Mark name="phone" className="w-4 h-4" /></span> {settings.phone}
                 </a>
               </li>
             )}
             {settings.email && (
               <li>
                 <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2 hover:text-saffron-light transition-colors">
-                  <Mail className="w-4 h-4 shrink-0 text-saffron-light" aria-hidden /> {settings.email}
+                  <span className="text-saffron-light shrink-0"><Mark name="mail" className="w-4 h-4" /></span> {settings.email}
                 </a>
               </li>
             )}
             <li className="flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 shrink-0 text-saffron-light" aria-hidden /> {settings.board_name}
+              <span className="text-saffron-light shrink-0"><Mark name="gradCap" className="w-4 h-4" /></span> {settings.board_name}
             </li>
           </ul>
         </div>

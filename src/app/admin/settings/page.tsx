@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import ImageUpload from '@/components/admin/ImageUpload';
-import { adminInputCls } from '@/components/admin/EntityManager';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
 import type { SiteSettings } from '@/lib/types';
@@ -77,7 +79,7 @@ function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <button
+    <Button
       type="button"
       role="switch"
       aria-checked={value}
@@ -96,7 +98,7 @@ function Toggle({
           }`}
         />
       </span>
-    </button>
+    </Button>
   );
 }
 
@@ -181,11 +183,11 @@ export default function AdminSettingsPage() {
           <label className="block text-sm font-semibold text-slate-700 mb-1.5">
             Homepage Short About
           </label>
-          <textarea
+          <Textarea
             rows={3}
             value={form.about_short || ''}
             onChange={(e) => setForm({ ...form, about_short: e.target.value })}
-            className={adminInputCls}
+            
           />
           <p className="text-sm text-slate-400 mt-2">
             Shown in the About section of the homepage and in the footer.
@@ -212,7 +214,7 @@ export default function AdminSettingsPage() {
                   <label className="block text-sm font-semibold text-slate-700">
                     {pair.label}
                   </label>
-                  <button
+                  <Button
                     type="button"
                     disabled={translating === pair.hi}
                     onClick={() => autoTranslate(pair)}
@@ -221,26 +223,26 @@ export default function AdminSettingsPage() {
                     {translating === pair.hi
                       ? 'Translating…'
                       : 'Auto-translate from English'}
-                  </button>
+                  </Button>
                 </div>
                 {pair.en === 'about_short' ? (
-                  <textarea
+                  <Textarea
                     rows={3}
                     value={String(form[pair.hi] || '')}
                     placeholder="Hindi text (optional — English is shown if left blank)"
                     onChange={(e) =>
                       setForm({ ...form, [pair.hi]: e.target.value })
                     }
-                    className={adminInputCls}
+                    
                   />
                 ) : (
-                  <input
+                  <Input
                     value={String(form[pair.hi] || '')}
                     placeholder="Hindi text (optional — English is shown if left blank)"
                     onChange={(e) =>
                       setForm({ ...form, [pair.hi]: e.target.value })
                     }
-                    className={adminInputCls}
+                    
                   />
                 )}
               </div>
@@ -259,13 +261,13 @@ export default function AdminSettingsPage() {
                   <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                     {f.label}
                   </label>
-                  <input
+                  <Input
                     value={String(form[f.key] ?? '')}
                     placeholder={f.placeholder}
                     onChange={(e) =>
                       setForm({ ...form, [f.key]: e.target.value })
                     }
-                    className={adminInputCls}
+                    
                   />
                 </div>
               ))}
@@ -322,13 +324,12 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="flex items-center gap-3 pb-4">
-          <button
+          <Button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-navy-700 hover:bg-navy-800 text-white font-semibold px-7 py-3 shadow-soft disabled:opacity-60 transition-colors"
           >
             {saving ? 'Saving…' : 'Save Settings'}
-          </button>
+          </Button>
           {msg && <p className="font-semibold text-sm text-slate-600">{msg}</p>}
         </div>
       </form>

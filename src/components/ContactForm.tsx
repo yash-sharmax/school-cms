@@ -1,16 +1,23 @@
 'use client';
 
-import { Loader2, TriangleAlert } from 'lucide-react';
+import { Mark, SpinnerMark } from './marks';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
 import { useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { t, type Lang } from '@/lib/i18n';
 
 export default function ContactForm({ lang = 'en' }: { lang?: Lang }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', website: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    // Honeypot: real visitors never see/fill this field; bots do.
+    if (form.website) { setStatus('sent'); return; }
     setStatus('sending');
     try {
       const supabase = getBrowserClient();
@@ -22,100 +29,95 @@ export default function ContactForm({ lang = 'en' }: { lang?: Lang }) {
       });
       if (error) throw error;
       setStatus('sent');
-      setForm({ name: '', email: '', phone: '', message: '' });
+      setForm({ name: '', email: '', phone: '', message: '', website: '' });
     } catch {
       setStatus('error');
     }
   }
 
-  const inputCls =
-    'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[15px] shadow-soft focus:outline-none focus:ring-2 focus:ring-saffron/70 focus:border-saffron transition';
-  const labelCls = 'block text-sm font-semibold text-slate-700 mb-1.5';
 
   if (status === 'sent') {
     return (
-      <div className="rounded-2xl bg-navy-800 text-white shadow-card p-7">
+      <Card className="bg-navy-800 text-white p-7 ring-navy-700">
         <p className="font-display font-bold text-[22px]">{t(lang, 'thankYouTitle')}</p>
         <p className="text-white/80 mt-2 text-sm leading-relaxed">
           {t(lang, 'thankYouBody')}
         </p>
-        <button
-          onClick={() => setStatus('idle')}
-          className="mt-5 rounded-full bg-saffron text-navy-950 font-bold px-5 py-2.5 hover:bg-saffron-light transition-colors"
-        >
+        <Button variant="saffron" onClick={() => setStatus('idle')} className="mt-5">
           {t(lang, 'sendAnother')}
-        </button>
-      </div>
+        </Button>
+      </Card>
     );
   }
 
   return (
+    <Card className="p-6 sm:p-7">
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 p-6 sm:p-7 space-y-4"
+      className="relative space-y-4"
     >
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className={labelCls}>{t(lang, 'yourName')} *</label>
-          <input
+          <Label>{t(lang, 'yourName')} *</Label>
+          <Input
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className={inputCls}
-            placeholder={t(lang, 'fullNamePlaceholder')}
+            placeholder={t(lang, 'fullNamePlaceholder')} maxLength={100} autoComplete="name"
           />
         </div>
         <div>
-          <label className={labelCls}>{t(lang, 'phone')}</label>
-          <input
+          <Label>{t(lang, 'phone')}</Label>
+          <Input
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className={inputCls}
-            placeholder={t(lang, 'mobilePlaceholder')}
+            placeholder={t(lang, 'mobilePlaceholder')} maxLength={20} autoComplete="tel" inputMode="tel"
           />
         </div>
       </div>
       <div>
-        <label className={labelCls}>{t(lang, 'email')} *</label>
-        <input
+        <Label>{t(lang, 'email')} *</Label>
+        <Input
           required
           type="email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className={inputCls}
-          placeholder="you@example.com"
+          placeholder="you@example.com" maxLength={150} autoComplete="email"
         />
       </div>
       <div>
-        <label className={labelCls}>{t(lang, 'message')} *</label>
-        <textarea
+        <Label>{t(lang, 'message')} *</Label>
+        <Textarea
           required
           rows={5}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className={inputCls}
-          placeholder={t(lang, 'messagePlaceholder')}
+          placeholder={t(lang, 'messagePlaceholder')} maxLength={2000}
         />
+      </div>
+      <div aria-hidden className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label>
+          Website
+          <input tabIndex={-1} autoComplete="off" value={form.website}
+            onChange={(e) => setForm({ ...form, website: e.target.value })} />
+        </label>
       </div>
       {status === 'error' && (
         <p className="text-clay font-semibold text-sm flex items-center gap-1.5">
-          <TriangleAlert className="w-4 h-4 shrink-0" aria-hidden /> {t(lang, 'formError')}
+          <Mark name="alert" className="w-4 h-4 shrink-0" /> {t(lang, 'formError')}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="inline-flex items-center gap-2 rounded-full bg-navy-700 text-white font-bold px-7 py-3 shadow-soft hover:bg-navy-800 transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
-      >
+      <Button type="submit" size="lg" disabled={status === 'sending'}>
         {status === 'sending' ? (
           <>
-            <Loader2 className="w-5 h-5 animate-spin" aria-hidden />
+            <SpinnerMark />
             {t(lang, 'sending')}
           </>
         ) : (
           `${t(lang, 'sendEnquiryBtn')} →`
         )}
-      </button>
+      </Button>
     </form>
+    </Card>
   );
 }

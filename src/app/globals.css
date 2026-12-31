@@ -87,3 +87,23 @@ main {
 .cms-body ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; }
 .cms-body li { margin-bottom: 0.35rem; line-height: 1.7; }
 .cms-body strong { font-weight: 700; }
+
+/* shadcn Dialog / Sheet motion (school timing, no stock animate plugin) */
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlay-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes dialog-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+}
+@keyframes sheet-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes sheet-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.ui-overlay[data-state='open'] { animation: overlay-in 0.25s ease both; }
+.ui-overlay[data-state='closed'] { animation: overlay-out 0.2s ease both; }
+.ui-dialog[data-state='open'] { animation: dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ui-dialog[data-state='closed'] { animation: dialog-out 0.2s ease both; }
+.ui-sheet-left[data-state='open'] { animation: sheet-in-left 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ui-sheet-left[data-state='closed'] { animation: sheet-out-left 0.24s ease both; }

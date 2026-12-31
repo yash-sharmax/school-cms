@@ -1,6 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { AdminMark, SpinnerMark, TickMark } from '@/components/admin/marks';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import type { Enquiry } from '@/lib/types';
@@ -109,7 +112,7 @@ export default function AdminEnquiriesPage() {
                       <span className="text-sm font-semibold text-clay">
                         Delete this enquiry?
                       </span>
-                      <button
+                      <Button
                         onClick={() => remove(item)}
                         disabled={deletingId === item.id}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-clay rounded-lg px-3 py-1.5 hover:bg-red-700 disabled:opacity-60"
@@ -118,25 +121,25 @@ export default function AdminEnquiriesPage() {
                           <SpinnerMark className="w-3.5 h-3.5" />
                         )}
                         {deletingId === item.id ? 'Deleting…' : 'Delete'}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => setConfirmId(null)}
                         disabled={deletingId === item.id}
                         className="text-sm font-semibold text-slate-600 border border-slate-300 rounded-lg px-3 py-1.5 hover:bg-slate-50 disabled:opacity-60"
                       >
                         Cancel
-                      </button>
+                      </Button>
                     </>
                   ) : (
                     <>
-                      <button
+                      <Button
                         onClick={() => toggleRead(item)}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 border border-slate-300 rounded-lg px-3 py-1.5 hover:bg-slate-50"
                       >
                         {!item.is_read && <TickMark />}
                         {item.is_read ? 'Mark Unread' : 'Mark Read'}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => {
                           setMsg('');
                           setConfirmId(item.id);
@@ -144,7 +147,7 @@ export default function AdminEnquiriesPage() {
                         className="text-sm font-semibold text-clay border border-red-200 rounded-lg px-3 py-1.5 hover:bg-red-50"
                       >
                         Delete
-                      </button>
+                      </Button>
                     </>
                   )}
                 </div>
