@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react';
+import { SpinnerMark } from '@/components/admin/marks';
 
 // Shown instantly while an admin page segment loads (the sidebar stays
 // in place), so switching sections never looks frozen.
@@ -6,7 +6,7 @@ export default function AdminLoading() {
   return (
     <div aria-busy="true">
       <div className="flex items-center gap-3">
-        <Loader2 className="w-6 h-6 animate-spin text-saffron-dark" aria-hidden />
+        <span className="text-saffron-dark"><SpinnerMark className="w-6 h-6" /></span>
         <p className="font-display font-bold text-navy-900 text-lg">Loading…</p>
       </div>
       <div className="mt-8 animate-pulse space-y-3">

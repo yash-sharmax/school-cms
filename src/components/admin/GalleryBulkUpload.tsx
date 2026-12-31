@@ -1,7 +1,7 @@
 'use client';
 
-import { Clapperboard, Image as ImageIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { AdminMark, FilmMark } from './marks';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { adminInputCls } from './EntityManager';
 
@@ -212,9 +212,9 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
             >
               <span className="shrink-0 text-navy-700" aria-hidden>
                 {item.isVideo ? (
-                  <Clapperboard className="w-5 h-5" />
+                  <FilmMark />
                 ) : (
-                  <ImageIcon className="w-5 h-5" />
+                  <AdminMark label="Gallery" />
                 )}
               </span>
               <div className="min-w-0 flex-1">

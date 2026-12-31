@@ -1,7 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowUp, Loader2 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
 import ImageUpload from './ImageUpload';
@@ -47,6 +46,21 @@ interface Props {
 export const adminInputCls =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-600 transition';
 
+function Spinner({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <span aria-hidden className={`${className} inline-block shrink-0 rounded-full border-2 border-current border-t-transparent animate-spin`} />
+  );
+}
+
+// Hand-drawn drag grip (six dots, like a playlist handle) — no icon library.
+function DragGrip() {
+  return (
+    <span aria-hidden className="grid grid-cols-2 gap-[3px] p-1">
+      {[0,1,2,3,4,5].map((i)=>(<span key={i} className="w-[3.5px] h-[3.5px] rounded-full bg-slate-400 group-hover:bg-navy-700 transition-colors" />))}
+    </span>
+  );
+}
+
 export default function EntityManager({
   table,
   title,
@@ -68,7 +82,13 @@ export default function EntityManager({
   // confirmation, and the row currently being deleted.
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [movingId, setMovingId] = useState<string | null>(null);
+  const [savingOrder, setSavingOrder] = useState(false);
+  const [drag, setDrag] = useState<{ id: string; offset: number } | null>(null);
+  const dragRef = useRef<null | {
+    id: string; startY: number; startRows: Record<string, unknown>[];
+    heights: Map<string, number>; gap: number; moved: boolean;
+  }>(null);
+  const itemRefs = useRef(new Map<string, HTMLLIElement>());
   const reorderable = orderBy === 'sort_order';
 
   const load = useCallback(async () => {
@@ -135,24 +155,18 @@ export default function EntityManager({
   }
 
 
-  async function move(index: number, dir: -1 | 1) {
-    const target = index + dir;
-    if (target < 0 || target >= rows.length || movingId) return;
-    const next = [...rows];
-    [next[index], next[target]] = [next[target], next[index]];
-    // Renumber the whole list 1..n so duplicate/zero orders can never
-    // make the sequence look stuck again.
+  async function persistOrder(next: Record<string, unknown>[], before: Record<string, unknown>[]) {
     const renumbered: Record<string, unknown>[] = next.map((r, i) => ({ ...r, sort_order: i + 1 }));
     setRows(renumbered);
-    setMovingId(String(rows[index].id));
+    setSavingOrder(true);
     setMsg('');
     const supabase = getBrowserClient();
     const results = await Promise.all(
       renumbered
-        .filter((r, i) => Number(rows.find((o) => o.id === r.id)?.sort_order) !== i + 1)
+        .filter((r, i) => Number(before.find((o) => o.id === r.id)?.sort_order) !== i + 1)
         .map((r) => supabase.from(table).update({ sort_order: r.sort_order }).eq('id', r.id as string)),
     );
-    setMovingId(null);
+    setSavingOrder(false);
     const failed = results.find((r) => r.error);
     if (failed?.error) {
       setMsg(`Could not change order: ${failed.error.message}`);
@@ -160,6 +174,70 @@ export default function EntityManager({
     } else {
       setMsg('Order updated.');
     }
+  }
+
+  // Drag-to-reorder (playlist style): press the grip and pull the row.
+  // Works with mouse and touch via Pointer Events; no library.
+  function onGripDown(e: React.PointerEvent, row: Record<string, unknown>) {
+    if (savingOrder || confirmId) return;
+    e.preventDefault();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const heights = new Map<string, number>();
+    rows.forEach((r) => {
+      const el = itemRefs.current.get(String(r.id));
+      heights.set(String(r.id), el ? el.offsetHeight : 56);
+    });
+    dragRef.current = { id: String(row.id), startY: e.clientY, startRows: rows, heights, gap: 10, moved: false };
+    setDrag({ id: String(row.id), offset: 0 });
+    setMsg('');
+  }
+
+  function onGripMove(e: React.PointerEvent) {
+    const d = dragRef.current;
+    if (!d) return;
+    const delta = e.clientY - d.startY;
+    if (Math.abs(delta) > 3) d.moved = true;
+    const start = d.startRows;
+    const from = start.findIndex((r) => String(r.id) === d.id);
+    const topOf = (list: Record<string, unknown>[], idx: number) =>
+      list.slice(0, idx).reduce((sum, r) => sum + (d.heights.get(String(r.id)) || 56) + d.gap, 0);
+    const draggedTop = topOf(start, from) + delta;
+    const draggedH = d.heights.get(d.id) || 56;
+    const center = draggedTop + draggedH / 2;
+    // Target slot = how many other rows' centres sit above the dragged centre.
+    let target = 0;
+    start.forEach((r, i) => {
+      if (String(r.id) === d.id) return;
+      const c = topOf(start, i) + (d.heights.get(String(r.id)) || 56) / 2;
+      if (c < center) target += 1;
+    });
+    const preview = start.filter((r) => String(r.id) !== d.id);
+    preview.splice(target, 0, start[from]);
+    setRows(preview);
+    setDrag({ id: d.id, offset: draggedTop - topOf(preview, target) });
+  }
+
+  function onGripUp(cancelled: boolean) {
+    const d = dragRef.current;
+    dragRef.current = null;
+    setDrag(null);
+    if (!d) return;
+    if (cancelled || !d.moved) { setRows(d.startRows); return; }
+    const changed = rows.some((r, i) => String(r.id) !== String(d.startRows[i]?.id));
+    if (changed) persistOrder(rows, d.startRows);
+    else setRows(d.startRows);
+  }
+
+  function onGripKey(e: React.KeyboardEvent, index: number) {
+    if (savingOrder) return;
+    const dir = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const target = index + dir;
+    if (target < 0 || target >= rows.length) return;
+    const next = [...rows];
+    [next[index], next[target]] = [next[target], next[index]];
+    persistOrder(next, rows);
   }
 
   async function remove(row: Record<string, unknown>) {
@@ -335,8 +413,9 @@ export default function EntityManager({
 
       {reorderable && rows.length > 1 && (
         <p className="text-sm text-slate-500 mb-4">
-          Sequence badalne ke liye har naam ke saamne wale <strong>↑ ↓</strong> button
-          use karein — naya order turant save ho jata hai aur website par wahi dikhta hai.
+          Sequence badalne ke liye naam ke saamne wale <strong>dots wale handle</strong> ko
+          pakad kar upar-neeche drag karein (playlist ki tarah) — chhodte hi naya
+          order save ho jata hai aur website par wahi dikhta hai.
         </p>
       )}
 
@@ -369,7 +448,7 @@ export default function EntityManager({
               disabled={saving}
               className="inline-flex items-center gap-2 rounded-lg bg-navy-700 hover:bg-navy-800 text-white font-semibold px-6 py-2.5 disabled:opacity-60 transition-colors"
             >
-              {saving && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
+              {saving && <Spinner />}
               {saving ? 'Saving…' : 'Save'}
             </button>
             <button
@@ -397,33 +476,42 @@ export default function EntityManager({
           {rows.map((row, index) => (
             <li
               key={String(row.id)}
-              className="bg-white rounded-lg border border-slate-200 px-4 py-3 flex items-center gap-3 hover:border-navy-200 hover:shadow-soft transition"
+              ref={(el) => {
+                if (el) itemRefs.current.set(String(row.id), el);
+                else itemRefs.current.delete(String(row.id));
+              }}
+              style={
+                drag?.id === String(row.id)
+                  ? { transform: `translateY(${drag.offset}px) scale(1.015)` }
+                  : undefined
+              }
+              className={`bg-white rounded-lg border px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3 transition-shadow ${
+                drag?.id === String(row.id)
+                  ? 'relative z-10 border-navy-300 shadow-[0_14px_30px_-10px_rgba(10,35,70,0.35)]'
+                  : 'border-slate-200 hover:border-navy-200 hover:shadow-soft'
+              }`}
             >
               {reorderable && (
-                <span className="flex items-center gap-1 shrink-0">
-                  <span className="w-7 h-7 rounded-full bg-navy-50 text-navy-800 text-sm font-bold flex items-center justify-center">
+                <span className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    aria-label={`Drag to reorder ${listLabel(row)}`}
+                    title="Pakad kar drag karein"
+                    disabled={savingOrder}
+                    onPointerDown={(e) => onGripDown(e, row)}
+                    onPointerMove={onGripMove}
+                    onPointerUp={() => onGripUp(false)}
+                    onPointerCancel={() => onGripUp(true)}
+                    onKeyDown={(e) => onGripKey(e, index)}
+                    className={`group w-8 h-10 -ml-1 rounded-lg flex items-center justify-center touch-none select-none focus:outline-none focus:ring-2 focus:ring-navy-600/40 disabled:opacity-40 ${
+                      drag?.id === String(row.id) ? 'cursor-grabbing bg-navy-50' : 'cursor-grab hover:bg-slate-50'
+                    }`}
+                  >
+                    <DragGrip />
+                  </button>
+                  <span className="w-6 h-6 rounded-full bg-navy-50 text-navy-800 text-[13px] font-bold hidden sm:flex items-center justify-center">
                     {index + 1}
                   </span>
-                  <button
-                    type="button"
-                    aria-label="Move up"
-                    title="Upar karein"
-                    disabled={index === 0 || movingId !== null}
-                    onClick={() => move(index, -1)}
-                    className="w-8 h-8 rounded-lg border border-slate-300 text-slate-600 flex items-center justify-center hover:bg-slate-50 disabled:opacity-30 transition-colors"
-                  >
-                    <ArrowUp className="w-4 h-4" aria-hidden />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Move down"
-                    title="Neeche karein"
-                    disabled={index === rows.length - 1 || movingId !== null}
-                    onClick={() => move(index, 1)}
-                    className="w-8 h-8 rounded-lg border border-slate-300 text-slate-600 flex items-center justify-center hover:bg-slate-50 disabled:opacity-30 transition-colors"
-                  >
-                    <ArrowDown className="w-4 h-4" aria-hidden />
-                  </button>
                 </span>
               )}
               <div className="min-w-0 flex-1">
@@ -454,7 +542,7 @@ export default function EntityManager({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-clay text-white text-sm font-semibold px-3 py-1.5 hover:bg-red-700 disabled:opacity-60 transition-colors"
                   >
                     {deletingId === String(row.id) && (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden />
+                      <Spinner className="w-3.5 h-3.5" />
                     )}
                     {deletingId === String(row.id) ? 'Deleting…' : 'Delete'}
                   </button>

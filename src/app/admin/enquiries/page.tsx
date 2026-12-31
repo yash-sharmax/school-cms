@@ -1,7 +1,7 @@
 'use client';
 
-import { Check, Loader2, Mail, Phone } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { AdminMark, SpinnerMark, TickMark } from '@/components/admin/marks';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import type { Enquiry } from '@/lib/types';
 
@@ -94,10 +94,10 @@ export default function AdminEnquiriesPage() {
                     )}
                   </p>
                   <p className="text-sm text-slate-400 flex items-center gap-1.5 flex-wrap">
-                    <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden /> {item.email}
+                    <AdminMark label="Enquiries" className="w-3.5 h-3.5 shrink-0" /> {item.email}
                     {item.phone && (
                       <span className="inline-flex items-center gap-1">
-                        • <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden /> {item.phone}
+                        • <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" aria-hidden fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 19.7 4.3 14 3.5 5.6A1.5 1.5 0 0 1 5 4Z" /></svg> {item.phone}
                       </span>
                     )}
                     <span>• {new Date(item.created_at).toLocaleString('en-IN')}</span>
@@ -115,7 +115,7 @@ export default function AdminEnquiriesPage() {
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-clay rounded-lg px-3 py-1.5 hover:bg-red-700 disabled:opacity-60"
                       >
                         {deletingId === item.id && (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden />
+                          <SpinnerMark className="w-3.5 h-3.5" />
                         )}
                         {deletingId === item.id ? 'Deleting…' : 'Delete'}
                       </button>
@@ -133,7 +133,7 @@ export default function AdminEnquiriesPage() {
                         onClick={() => toggleRead(item)}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 border border-slate-300 rounded-lg px-3 py-1.5 hover:bg-slate-50"
                       >
-                        {!item.is_read && <Check className="w-4 h-4" aria-hidden />}
+                        {!item.is_read && <TickMark />}
                         {item.is_read ? 'Mark Unread' : 'Mark Read'}
                       </button>
                       <button

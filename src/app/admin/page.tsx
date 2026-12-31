@@ -1,29 +1,19 @@
 'use client';
 
-import {
-  CalendarDays,
-  Camera,
-  GraduationCap,
-  Images,
-  Mail,
-  Newspaper,
-  Pin,
-  School,
-  type LucideIcon,
-} from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
+import { AdminMark } from '@/components/admin/marks';
 
-const CARDS: { table: string; label: string; href: string; Icon: LucideIcon }[] = [
-  { table: 'notices', label: 'Notices', href: '/admin/notices', Icon: Pin },
-  { table: 'news', label: 'News Stories', href: '/admin/news', Icon: Newspaper },
-  { table: 'events', label: 'Events', href: '/admin/events', Icon: CalendarDays },
-  { table: 'gallery_images', label: 'Gallery Photos', href: '/admin/gallery', Icon: Camera },
-  { table: 'teachers', label: 'Faculty', href: '/admin/teachers', Icon: GraduationCap },
-  { table: 'facilities', label: 'Facilities', href: '/admin/facilities', Icon: School },
-  { table: 'enquiries', label: 'Enquiries', href: '/admin/enquiries', Icon: Mail },
-  { table: 'hero_slides', label: 'Hero Slides', href: '/admin/hero', Icon: Images },
+const CARDS: { table: string; label: string; href: string; mark: string }[] = [
+  { table: 'notices', label: 'Notices', href: '/admin/notices', mark: 'Notices' },
+  { table: 'news', label: 'News Stories', href: '/admin/news', mark: 'News' },
+  { table: 'events', label: 'Events', href: '/admin/events', mark: 'Events' },
+  { table: 'gallery_images', label: 'Gallery Photos', href: '/admin/gallery', mark: 'Gallery' },
+  { table: 'teachers', label: 'Faculty', href: '/admin/teachers', mark: 'Faculty' },
+  { table: 'facilities', label: 'Facilities', href: '/admin/facilities', mark: 'Facilities' },
+  { table: 'enquiries', label: 'Enquiries', href: '/admin/enquiries', mark: 'Enquiries' },
+  { table: 'hero_slides', label: 'Hero Slides', href: '/admin/hero', mark: 'Hero Slides' },
 ];
 
 export default function AdminDashboard() {
@@ -60,7 +50,7 @@ export default function AdminDashboard() {
           href="/admin/enquiries"
           className="flex items-center gap-2 mt-5 bg-saffron rounded-xl shadow-card px-5 py-3.5 font-semibold text-navy-950"
         >
-          <Mail className="w-5 h-5 shrink-0" aria-hidden />
+          <AdminMark label="Enquiries" />
           You have {unread} unread {unread === 1 ? 'enquiry' : 'enquiries'} — click to view →
         </Link>
       )}
@@ -72,7 +62,7 @@ export default function AdminDashboard() {
             href={c.href}
             className="bg-white rounded-xl border border-slate-200 shadow-card p-5 hover:-translate-y-0.5 hover:shadow-lift transition"
           >
-            <c.Icon className="w-8 h-8 text-navy-700" aria-hidden />
+            <span className="text-navy-700"><AdminMark label={c.mark} className="w-8 h-8" /></span>
             <p className="font-display font-black text-3xl mt-2">
               {counts[c.table] === undefined || counts[c.table] === null
                 ? '…'

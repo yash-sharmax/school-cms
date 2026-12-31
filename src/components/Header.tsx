@@ -1,10 +1,9 @@
 'use client';
 
-import { Mail, Menu as MenuIcon, Phone, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pick, t, type Lang, type UiKey } from '@/lib/i18n';
 import { pageVisible } from '@/lib/visibility';
 import type { SiteSettings } from '@/lib/types';
@@ -21,6 +20,22 @@ const NAV: { href: string; slug: string; key: UiKey }[] = [
   { href: '/admissions', slug: 'admissions', key: 'navAdmissions' },
   { href: '/contact', slug: 'contact', key: 'navContact' },
 ];
+
+
+// Hand-drawn icons (no icon library): receiver, envelope, menu lines, cross.
+const iconProps = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+function PhoneMark({ className }: { className?: string }) {
+  return (<svg viewBox="0 0 24 24" className={className} aria-hidden {...iconProps}><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 19.7 4.3 14 3.5 5.6A1.5 1.5 0 0 1 5 4Z" /></svg>);
+}
+function MailMark({ className }: { className?: string }) {
+  return (<svg viewBox="0 0 24 24" className={className} aria-hidden {...iconProps}><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m4 7 8 6 8-6" /></svg>);
+}
+function MenuMark({ className }: { className?: string }) {
+  return (<svg viewBox="0 0 24 24" className={className} aria-hidden {...iconProps}><path d="M4 7h16M4 12h10M4 17h16" /></svg>);
+}
+function CloseMark({ className }: { className?: string }) {
+  return (<svg viewBox="0 0 24 24" className={className} aria-hidden {...iconProps}><path d="m6 6 12 12M18 6 6 18" /></svg>);
+}
 
 function initials(name: string) {
   return name
@@ -42,6 +57,11 @@ export default function Header({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
 
   const nav = NAV.filter(
     (item) => item.slug === 'home' || pageVisible(settings, item.slug)
@@ -117,12 +137,12 @@ export default function Header({
             <div className="flex items-center gap-4">
               {settings.phone && (
                 <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 hover:text-saffron-light transition-colors">
-                  <Phone className="w-3.5 h-3.5" aria-hidden /> {settings.phone}
+                  <PhoneMark className="w-3.5 h-3.5" aria-hidden /> {settings.phone}
                 </a>
               )}
               {settings.email && (
                 <a href={`mailto:${settings.email}`} className="hidden sm:inline-flex items-center gap-1.5 hover:text-saffron-light transition-colors">
-                  <Mail className="w-3.5 h-3.5" aria-hidden /> {settings.email}
+                  <MailMark className="w-3.5 h-3.5" aria-hidden /> {settings.email}
                 </a>
               )}
               <span className="hidden md:inline text-white/55">{settings.board_name}</span>
@@ -193,31 +213,73 @@ export default function Header({
               aria-expanded={open}
             >
               {open ? (
-                <X className="w-5 h-5" aria-hidden />
+                <CloseMark className="w-5 h-5" />
               ) : (
-                <MenuIcon className="w-5 h-5" aria-hidden />
+                <MenuMark className="w-5 h-5" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Mobile nav dropdown */}
-        {open && (
-          <nav className="lg:hidden absolute inset-x-0 top-full border-t border-slate-100 bg-white shadow-card max-h-[70vh] overflow-y-auto">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={`block px-6 py-3 font-semibold border-b border-slate-100 ${
-                  pathname === item.href ? 'text-navy-800 bg-navy-50' : ''
-                }`}
-              >
-                {t(lang, item.key)}
-              </Link>
-            ))}
+      </div>
+
+      {/* Mobile side panel — slides in from the left over a dimmed page */}
+      <div className={`lg:hidden fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
+        <button
+          type="button"
+          aria-label="Close menu"
+          tabIndex={open ? 0 : -1}
+          onClick={() => setOpen(false)}
+          className={`absolute inset-0 bg-navy-950/55 backdrop-blur-[2px] transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
+        />
+        <aside
+          className={`absolute inset-y-0 left-0 w-[84%] max-w-[320px] bg-white shadow-[24px_0_50px_-20px_rgba(6,25,52,0.45)] flex flex-col transition-transform duration-300 ease-out ${open ? 'translate-x-0' : '-translate-x-full'}`}
+        >
+          <div className="flex items-center gap-2.5 px-5 py-4 border-b border-slate-100">
+            {logoMark('w-9 h-9 rounded-lg', 'text-xs')}
+            <span className="font-display font-bold text-[15px] leading-tight text-navy-900 flex-1 min-w-0">
+              {schoolName}
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="rounded-full border border-slate-300 p-2 shrink-0"
+            >
+              <CloseMark className="w-[18px] h-[18px]" />
+            </button>
+          </div>
+          <nav className="flex-1 overflow-y-auto px-3 py-3">
+            {nav.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 font-semibold transition-colors ${
+                    active ? 'bg-navy-700 text-white shadow-soft' : 'text-slate-700 hover:bg-navy-50'
+                  }`}
+                >
+                  {t(lang, item.key)}
+                  {active && <span className="w-1.5 h-1.5 rounded-full bg-saffron" aria-hidden />}
+                </Link>
+              );
+            })}
           </nav>
-        )}
+          <div className="px-5 py-4 border-t border-slate-100 space-y-1.5 text-sm text-slate-500">
+            {settings.phone && (
+              <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 font-semibold text-navy-800">
+                <PhoneMark className="w-4 h-4" /> {settings.phone}
+              </a>
+            )}
+            {settings.email && (
+              <a href={`mailto:${settings.email}`} className="flex items-center gap-2 break-all">
+                <MailMark className="w-4 h-4 shrink-0" /> {settings.email}
+              </a>
+            )}
+          </div>
+        </aside>
       </div>
     </>
   );

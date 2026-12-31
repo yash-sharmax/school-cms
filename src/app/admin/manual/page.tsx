@@ -274,7 +274,7 @@ export default function AdminManualPage() {
           <Controls publicPage="the Faculty page and the faculty preview on the homepage." />
           <How>
             <li>Add each teacher with name, role (Principal, PGT Hindi, TGT Maths…), subject, qualification and a photo.</li>
-            <li>Sequence badalne ke liye Faculty list me har naam ke saamne <strong>↑ ↓</strong> button dabayein — Principal ko sabse upar (1) rakhein. Order field me number likh kar bhi badal sakte hain.</li>
+            <li>Sequence badalne ke liye Faculty list me naam ke saamne wale <strong>dots wale handle</strong> ko pakad kar upar-neeche drag karein (playlist ki tarah) — Principal ko sabse upar (1) rakhein. Chhodte hi order save ho jata hai.</li>
             <li>Names are never translated; role, subject and qualification have Hindi fields.</li>
             <li>Untick <strong>Show on website</strong> for staff who have left, instead of deleting them.</li>
           </How>

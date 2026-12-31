@@ -1,37 +1,26 @@
 'use client';
 
-import {
-  BookOpen,
-  CalendarDays,
-  FileText,
-  GraduationCap,
-  Images,
-  LayoutDashboard,
-  Mail,
-  Megaphone,
-  Newspaper,
-  School,
-  Settings,
-  type LucideIcon,
-} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
+import { AdminMark, BurgerMark, CrossMark } from '@/components/admin/marks';
 
-const MENU: { href: string; label: string; Icon: LucideIcon }[] = [
-  { href: '/admin', label: 'Dashboard', Icon: LayoutDashboard },
-  { href: '/admin/settings', label: 'Site Settings', Icon: Settings },
-  { href: '/admin/hero', label: 'Hero Slides', Icon: Images },
-  { href: '/admin/notices', label: 'Notices', Icon: Megaphone },
-  { href: '/admin/news', label: 'News', Icon: Newspaper },
-  { href: '/admin/events', label: 'Events', Icon: CalendarDays },
-  { href: '/admin/gallery', label: 'Gallery', Icon: Images },
-  { href: '/admin/teachers', label: 'Faculty', Icon: GraduationCap },
-  { href: '/admin/facilities', label: 'Facilities', Icon: School },
-  { href: '/admin/pages', label: 'Page Content', Icon: FileText },
-  { href: '/admin/enquiries', label: 'Enquiries', Icon: Mail },
-  { href: '/admin/manual', label: 'Manual', Icon: BookOpen },
+
+
+const MENU: { href: string; label: string }[] = [
+  { href: '/admin', label: 'Dashboard' },
+  { href: '/admin/settings', label: 'Site Settings' },
+  { href: '/admin/hero', label: 'Hero Slides' },
+  { href: '/admin/notices', label: 'Notices' },
+  { href: '/admin/news', label: 'News' },
+  { href: '/admin/events', label: 'Events' },
+  { href: '/admin/gallery', label: 'Gallery' },
+  { href: '/admin/teachers', label: 'Faculty' },
+  { href: '/admin/facilities', label: 'Facilities' },
+  { href: '/admin/pages', label: 'Page Content' },
+  { href: '/admin/enquiries', label: 'Enquiries' },
+  { href: '/admin/manual', label: 'Manual' },
 ];
 
 export default function AdminLayout({
@@ -44,6 +33,11 @@ export default function AdminLayout({
   const [email, setEmail] = useState('');
   const [ready, setReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (['/admin/login','/admin/forgot-password','/admin/reset-password'].includes(pathname)) {
@@ -76,25 +70,49 @@ export default function AdminLayout({
       <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
         <span className="font-display font-bold text-navy-900">School CMS</span>
         <button
-          onClick={() => setMenuOpen((o) => !o)}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold"
-          aria-label="Toggle menu"
+          onClick={() => setMenuOpen(true)}
+          className="rounded-full border border-slate-300 p-2.5 text-navy-900"
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
         >
-          {menuOpen ? 'Close' : 'Menu'}
+          <BurgerMark />
         </button>
       </div>
 
-      {/* Sidebar */}
+      {/* Dimmed backdrop behind the mobile side panel */}
+      <button
+        type="button"
+        aria-label="Close menu"
+        tabIndex={menuOpen ? 0 : -1}
+        onClick={() => setMenuOpen(false)}
+        className={`lg:hidden fixed inset-0 z-40 bg-navy-950/55 backdrop-blur-[2px] transition-opacity duration-300 ${
+          menuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      />
+
+      {/* Sidebar — fixed left side panel on mobile, static column on desktop */}
       <aside
-        className={`bg-white border-r border-slate-200 lg:w-64 shrink-0 lg:min-h-screen lg:sticky lg:top-0 flex-col max-lg:absolute max-lg:inset-x-0 max-lg:top-[53px] max-lg:z-20 max-lg:shadow-card max-lg:max-h-[calc(100vh-53px)] max-lg:overflow-y-auto ${
-          menuOpen ? 'flex' : 'hidden'
-        } lg:flex`}
+        className={`bg-white border-r border-slate-200 flex flex-col shrink-0
+          max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[84%] max-lg:max-w-[320px]
+          max-lg:shadow-[24px_0_50px_-20px_rgba(6,25,52,0.45)] max-lg:transition-transform max-lg:duration-300 max-lg:ease-out
+          ${menuOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full'}
+          lg:w-64 lg:min-h-screen lg:sticky lg:top-0`}
       >
-        <div className="px-5 py-5 border-b border-slate-100 hidden lg:block">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-3 lg:py-5">
+          <div>
           <p className="font-display font-extrabold text-lg text-navy-900 leading-tight">
             School CMS
           </p>
-          <p className="text-xs text-slate-400 mt-0.5">Admin Panel</p>
+            <p className="text-xs text-slate-400 mt-0.5">Admin Panel</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+            className="lg:hidden rounded-full border border-slate-300 p-2 shrink-0"
+          >
+            <CrossMark />
+          </button>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
           {MENU.map((m) => {
@@ -113,7 +131,7 @@ export default function AdminLayout({
                     : 'text-slate-600 hover:bg-slate-100 hover:text-navy-900'
                 }`}
               >
-                <m.Icon className="w-5 h-5 shrink-0" aria-hidden />
+                <AdminMark label={m.label} />
                 {m.label}
               </Link>
             );

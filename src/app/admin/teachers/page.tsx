@@ -7,7 +7,7 @@ export default function AdminTeachersPage() {
     <EntityManager
       table="teachers"
       title="Faculty"
-      description="Principal, Vice Principal, teachers and staff — shown on the Faculty page. ↑ ↓ button se sequence badlein."
+      description="Principal, Vice Principal, teachers and staff — shown on the Faculty page. Naam ke saamne wale handle ko drag karke sequence badlein."
       orderBy="sort_order"
       defaults={{ is_active: true, sort_order: 0 }}
       fields={[
