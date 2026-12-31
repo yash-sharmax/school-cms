@@ -5,3 +5,8 @@ out/
 .env*.local
 *.log
 .DS_Store
+
+mobile/node_modules/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/.gradle/
