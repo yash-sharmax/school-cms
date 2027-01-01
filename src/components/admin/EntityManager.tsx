@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
+import { refreshPublicSite } from '@/lib/revalidate-client';
+import { adminCacheGet, adminCacheSet } from '@/lib/admin-cache';
 import ImageUpload from './ImageUpload';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -98,14 +100,15 @@ export default function EntityManager({
   const reorderable = orderBy === 'sort_order';
 
   const load = useCallback(async () => {
-    setLoading(true);
+    const cachedRows = adminCacheGet<Record<string, unknown>[]>(`entity:${table}`);
+    if (cachedRows) { setRows(cachedRows); setLoading(false); } else setLoading(true);
     const supabase = getBrowserClient();
     const { data, error } = await supabase
       .from(table)
       .select('*')
       .order(orderBy, { ascending: orderBy === 'sort_order' })
       .order('created_at', { ascending: true });
-    if (!error && data) setRows(data as Record<string, unknown>[]);
+    if (!error && data) { setRows(data as Record<string, unknown>[]); adminCacheSet(`entity:${table}`, data); }
     setLoading(false);
   }, [table, orderBy]);
 
@@ -155,6 +158,7 @@ export default function EntityManager({
       setMsg(`Could not save: ${error.message}`);
     } else {
       setMsg('Saved.');
+      refreshPublicSite();
       setForm(null);
       load();
     }
@@ -179,6 +183,7 @@ export default function EntityManager({
       load();
     } else {
       setMsg('Order updated.');
+      refreshPublicSite();
     }
   }
 
@@ -259,6 +264,7 @@ export default function EntityManager({
       return;
     }
     setMsg('Deleted.');
+    refreshPublicSite();
     load();
   }
 

@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { AdminMark, FilmMark } from './marks';
 import { getBrowserClient } from '@/lib/supabase/browser';
+import { refreshPublicSite } from '@/lib/revalidate-client';
 
 interface QueueItem {
   id: number;
@@ -108,6 +109,7 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
       }
     }
     setRunning(false);
+    refreshPublicSite();
     onDone();
   }
 

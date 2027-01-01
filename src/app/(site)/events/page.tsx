@@ -35,6 +35,7 @@ export default async function EventsPage() {
           alt={pick(l, ev.title, ev.title_hi)}
           width={800}
           height={450}
+          sizes="(max-width:768px) 100vw, 400px"
           className="w-full h-44 object-cover"
         />
       )}

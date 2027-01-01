@@ -10,6 +10,7 @@ import {
   FALLBACK_TEACHERS,
 } from './fallback';
 import { getLang } from './lang';
+import { unstable_cache } from 'next/cache';
 import {
   localizeEvents,
   localizeFacilities,
@@ -55,7 +56,7 @@ async function localized<T>(
   }
 }
 
-export async function getSettings(): Promise<SiteSettings> {
+async function loadSettings(): Promise<SiteSettings> {
   let settings: SiteSettings;
   try {
     const supabase = getPublicClient();
@@ -69,10 +70,10 @@ export async function getSettings(): Promise<SiteSettings> {
   } catch {
     settings = FALLBACK_SETTINGS;
   }
-  return localized(settings, localizeSettings);
+  return settings;
 }
 
-export async function getPageContent(slug: string): Promise<PageContent> {
+async function loadPageContent(slug: string): Promise<PageContent> {
   const fallback = FALLBACK_PAGES[slug] || {
     slug,
     title: '',
@@ -92,10 +93,10 @@ export async function getPageContent(slug: string): Promise<PageContent> {
   } catch {
     page = fallback;
   }
-  return localized(page, localizePageContent);
+  return page;
 }
 
-export async function getHeroSlides(): Promise<HeroSlide[]> {
+async function loadHeroSlides(): Promise<HeroSlide[]> {
   let slides: HeroSlide[];
   try {
     const supabase = getPublicClient();
@@ -111,10 +112,10 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
   } catch {
     slides = FALLBACK_HERO;
   }
-  return localized(slides, localizeHeroSlides);
+  return slides;
 }
 
-export async function getNotices(limit?: number): Promise<Notice[]> {
+async function loadNotices(limit?: number): Promise<Notice[]> {
   let notices: Notice[];
   try {
     const supabase = getPublicClient();
@@ -133,10 +134,10 @@ export async function getNotices(limit?: number): Promise<Notice[]> {
   } catch {
     notices = FALLBACK_NOTICES;
   }
-  return localized(notices, localizeNotices);
+  return notices;
 }
 
-export async function getNews(limit?: number): Promise<NewsItem[]> {
+async function loadNews(limit?: number): Promise<NewsItem[]> {
   let items: NewsItem[];
   try {
     const supabase = getPublicClient();
@@ -152,10 +153,10 @@ export async function getNews(limit?: number): Promise<NewsItem[]> {
   } catch {
     items = FALLBACK_NEWS;
   }
-  return localized(items, localizeNews);
+  return items;
 }
 
-export async function getEvents(limit?: number): Promise<SchoolEvent[]> {
+async function loadEvents(limit?: number): Promise<SchoolEvent[]> {
   let events: SchoolEvent[];
   try {
     const supabase = getPublicClient();
@@ -170,10 +171,10 @@ export async function getEvents(limit?: number): Promise<SchoolEvent[]> {
   } catch {
     events = FALLBACK_EVENTS;
   }
-  return localized(events, localizeEvents);
+  return events;
 }
 
-export async function getGallery(limit?: number): Promise<GalleryImage[]> {
+async function loadGallery(limit?: number): Promise<GalleryImage[]> {
   let images: GalleryImage[];
   try {
     const supabase = getPublicClient();
@@ -197,10 +198,10 @@ export async function getGallery(limit?: number): Promise<GalleryImage[]> {
   } catch {
     images = FALLBACK_GALLERY;
   }
-  return localized(images, localizeGallery);
+  return images;
 }
 
-export async function getTeachers(limit?: number): Promise<Teacher[]> {
+async function loadTeachers(limit?: number): Promise<Teacher[]> {
   let teachers: Teacher[];
   try {
     const supabase = getPublicClient();
@@ -215,10 +216,10 @@ export async function getTeachers(limit?: number): Promise<Teacher[]> {
   } catch {
     teachers = FALLBACK_TEACHERS;
   }
-  return localized(teachers, localizeTeachers);
+  return teachers;
 }
 
-export async function getFacilities(): Promise<Facility[]> {
+async function loadFacilities(): Promise<Facility[]> {
   let facilities: Facility[];
   try {
     const supabase = getPublicClient();
@@ -234,7 +235,50 @@ export async function getFacilities(): Promise<Facility[]> {
   } catch {
     facilities = FALLBACK_FACILITIES;
   }
-  return localized(facilities, localizeFacilities);
+  return facilities;
+}
+
+
+// ---- Cached public getters -------------------------------------------
+// Raw Supabase reads are cached on the server (tag: ebvm-data) so repeat
+// visitors get pages instantly instead of waiting on a fresh round-trip
+// to Supabase for every section of every page. Admin saves call
+// /api/revalidate, which clears this tag immediately, so edits still
+// appear on the public site right away. Hindi localisation runs AFTER
+// the cache (it reads the lang cookie, which cached functions cannot).
+function cached<T>(key: string, loader: () => Promise<T>): Promise<T> {
+  return unstable_cache(loader, ['ebvm-data-v1', key], {
+    revalidate: 300,
+    tags: ['ebvm-data'],
+  })();
+}
+
+export async function getSettings(): Promise<SiteSettings> {
+  return localized(await cached('settings', loadSettings), localizeSettings);
+}
+export async function getPageContent(slug: string): Promise<PageContent> {
+  return localized(await cached(`page:${slug}`, () => loadPageContent(slug)), localizePageContent);
+}
+export async function getHeroSlides(): Promise<HeroSlide[]> {
+  return localized(await cached('hero', loadHeroSlides), localizeHeroSlides);
+}
+export async function getNotices(limit?: number): Promise<Notice[]> {
+  return localized(await cached(`notices:${limit ?? 'all'}`, () => loadNotices(limit)), localizeNotices);
+}
+export async function getNews(limit?: number): Promise<NewsItem[]> {
+  return localized(await cached(`news:${limit ?? 'all'}`, () => loadNews(limit)), localizeNews);
+}
+export async function getEvents(limit?: number): Promise<SchoolEvent[]> {
+  return localized(await cached(`events:${limit ?? 'all'}`, () => loadEvents(limit)), localizeEvents);
+}
+export async function getGallery(limit?: number): Promise<GalleryImage[]> {
+  return localized(await cached(`gallery:${limit ?? 'all'}`, () => loadGallery(limit)), localizeGallery);
+}
+export async function getTeachers(limit?: number): Promise<Teacher[]> {
+  return localized(await cached(`teachers:${limit ?? 'all'}`, () => loadTeachers(limit)), localizeTeachers);
+}
+export async function getFacilities(): Promise<Facility[]> {
+  return localized(await cached('facilities', loadFacilities), localizeFacilities);
 }
 
 // The search text used for the map: the admin's map_query if set, otherwise

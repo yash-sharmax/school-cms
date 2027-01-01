@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import ImageUpload from '@/components/admin/ImageUpload';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
+import { refreshPublicSite } from '@/lib/revalidate-client';
+import { adminCacheGet, adminCacheSet } from '@/lib/admin-cache';
 import type { SiteSettings } from '@/lib/types';
 
 const TEXT_FIELDS: {
@@ -110,6 +112,8 @@ export default function AdminSettingsPage() {
   const [translating, setTranslating] = useState('');
 
   useEffect(() => {
+    const cachedForm = adminCacheGet<Partial<SiteSettings>>('settings');
+    if (cachedForm) { setForm(cachedForm); setLoading(false); }
     (async () => {
       const supabase = getBrowserClient();
       const { data } = await supabase
@@ -117,7 +121,7 @@ export default function AdminSettingsPage() {
         .select('*')
         .eq('id', 1)
         .single();
-      if (data) setForm(data);
+      if (data) { setForm(data); adminCacheSet('settings', data); }
       setLoading(false);
     })();
   }, []);
@@ -131,6 +135,7 @@ export default function AdminSettingsPage() {
       .from('site_settings')
       .upsert({ ...form, id: 1, updated_at: new Date().toISOString() });
     setSaving(false);
+    if (!error) refreshPublicSite();
     setMsg(error ? `Could not save: ${error.message}` : 'Settings saved.');
   }
 

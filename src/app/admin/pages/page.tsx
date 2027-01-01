@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { getBrowserClient } from '@/lib/supabase/browser';
 import { translateToHindi } from '@/lib/translate-client';
+import { refreshPublicSite } from '@/lib/revalidate-client';
 
 const PAGES = [
   { slug: 'about', label: 'About Page' },
@@ -50,6 +51,7 @@ export default function AdminPagesPage() {
       .from('page_content')
       .upsert({ slug, title, title_hi: titleHi, body, body_hi: bodyHi });
     setSaving(false);
+    if (!error) refreshPublicSite();
     setMsg(error ? `Could not save: ${error.message}` : 'Page saved.');
   }
 

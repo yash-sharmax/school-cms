@@ -76,7 +76,7 @@ export default function GalleryGrid({
                 </span>
               </>
             ) : (
-              <Image src={g.url} alt={g.caption} width={700} height={520}
+              <Image src={g.url} alt={g.caption} width={700} height={520} sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 400px"
                 className={`w-full ${tileClass} object-cover transition-transform duration-700 group-hover:scale-105`} />
             )}
             <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/55 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -114,7 +114,7 @@ export default function GalleryGrid({
                   className="max-h-[76vh] w-full bg-black object-contain" />
               ) : (
                 <Image key={current.id} src={current.url} alt={current.caption}
-                  width={1600} height={1100}
+                  width={1600} height={1100} sizes="100vw"
                   className="max-h-[76vh] w-full bg-black object-contain" />
               )}
               <figcaption className="flex items-center gap-3 px-4 py-3.5 sm:px-5">

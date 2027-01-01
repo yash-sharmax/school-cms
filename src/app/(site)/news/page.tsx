@@ -97,6 +97,7 @@ export default async function NewsPage() {
                     alt={pick(lang, item.title, item.title_hi)}
                     width={600}
                     height={450}
+                    sizes="(max-width:640px) 100vw, 240px"
                     className="w-full sm:w-60 h-48 sm:h-auto object-cover shrink-0"
                   />
                 )}
