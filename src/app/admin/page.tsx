@@ -61,13 +61,16 @@ export default function AdminDashboard() {
         {CARDS.map((c) => (
           <Card key={c.table} className="transition hover:-translate-y-0.5 hover:shadow-lift">
           <Link href={c.href} className="block p-5">
-            <span className="text-navy-700"><AdminMark label={c.mark} className="w-8 h-8" /></span>
-            <p className="font-display font-black text-3xl mt-2">
+            <span className="flex w-11 h-11 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
+              <AdminMark label={c.mark} className="w-6 h-6" />
+            </span>
+            <p className="font-semibold text-navy-900 mt-3">{c.label}</p>
+            <p className="font-display font-black text-3xl mt-0.5">
               {counts[c.table] === undefined || counts[c.table] === null
                 ? '…'
                 : counts[c.table]}
             </p>
-            <p className="font-medium text-slate-400 text-sm">{c.label}</p>
+            <p className="font-semibold text-navy-700 text-sm mt-1.5">Open →</p>
           </Link>
           </Card>
         ))}

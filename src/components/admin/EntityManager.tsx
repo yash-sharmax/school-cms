@@ -470,6 +470,12 @@ export default function EntityManager({
           first item — it will appear on the website right away.
         </div>
       ) : (
+        <>
+        <p className="text-sm font-semibold text-slate-500 mb-3">
+          {rows.length} {rows.length === 1 ? 'item' : 'items'} — website par yahi
+          dikhte hain. Badalne ke liye <strong>Edit</strong>, hatane ke liye{' '}
+          <strong>Delete</strong> dabayein.
+        </p>
         <ul className="space-y-2.5">
           {rows.map((row, index) => (
             <li
@@ -483,7 +489,7 @@ export default function EntityManager({
                   ? { transform: `translateY(${drag.offset}px) scale(1.015)` }
                   : undefined
               }
-              className={`bg-white rounded-lg border px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3 transition-shadow ${
+              className={`bg-white rounded-xl border px-3 sm:px-5 py-3.5 flex items-center gap-2 sm:gap-3 transition-shadow ${
                 drag?.id === String(row.id)
                   ? 'relative z-10 border-navy-300 shadow-[0_14px_30px_-10px_rgba(10,35,70,0.35)]'
                   : 'border-slate-200 hover:border-navy-200 hover:shadow-soft'
@@ -542,10 +548,10 @@ export default function EntityManager({
                 </span>
               ) : (
                 <>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => startEdit(row)} className="px-2">
+                  <Button type="button" variant="outline" size="sm" onClick={() => startEdit(row)} className="font-semibold text-navy-800">
                     Edit
                   </Button>
-                  <Button type="button" variant="ghost" size="sm" className="px-2 text-clay hover:bg-red-50 hover:text-clay"
+                  <Button type="button" variant="outline" size="sm" className="font-semibold text-clay hover:bg-red-50 hover:text-clay"
                     onClick={() => {
                       setMsg('');
                       setConfirmId(String(row.id));
@@ -557,6 +563,7 @@ export default function EntityManager({
             </li>
           ))}
         </ul>
+        </>
       )}
     </div>
   );

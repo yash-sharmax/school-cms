@@ -9,19 +9,37 @@ import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { getBrowserClient } from '@/lib/supabase/browser';
 
-const MENU: { href: string; label: string }[] = [
-  { href: '/admin', label: 'Dashboard' },
-  { href: '/admin/settings', label: 'Site Settings' },
-  { href: '/admin/hero', label: 'Hero Slides' },
-  { href: '/admin/notices', label: 'Notices' },
-  { href: '/admin/news', label: 'News' },
-  { href: '/admin/events', label: 'Events' },
-  { href: '/admin/gallery', label: 'Gallery' },
-  { href: '/admin/teachers', label: 'Faculty' },
-  { href: '/admin/facilities', label: 'Facilities' },
-  { href: '/admin/pages', label: 'Page Content' },
-  { href: '/admin/enquiries', label: 'Enquiries' },
-  { href: '/admin/manual', label: 'Manual' },
+const MENU_GROUPS: {
+  heading: string;
+  items: { href: string; label: string; hint: string }[];
+}[] = [
+  {
+    heading: 'Main',
+    items: [
+      { href: '/admin', label: 'Dashboard', hint: 'Overview and counts' },
+      { href: '/admin/enquiries', label: 'Enquiries', hint: 'Messages from visitors' },
+    ],
+  },
+  {
+    heading: 'Website Content',
+    items: [
+      { href: '/admin/notices', label: 'Notices', hint: 'Notice board on homepage' },
+      { href: '/admin/news', label: 'News', hint: 'News and achievements' },
+      { href: '/admin/events', label: 'Events', hint: 'Upcoming programmes' },
+      { href: '/admin/gallery', label: 'Gallery', hint: 'Photos on the website' },
+      { href: '/admin/teachers', label: 'Faculty', hint: 'Principal and teachers' },
+      { href: '/admin/facilities', label: 'Facilities', hint: 'School facilities list' },
+      { href: '/admin/hero', label: 'Hero Slides', hint: 'Big banner photos on top' },
+      { href: '/admin/pages', label: 'Page Content', hint: 'About, Academics text' },
+    ],
+  },
+  {
+    heading: 'Settings & Help',
+    items: [
+      { href: '/admin/settings', label: 'Site Settings', hint: 'Name, logo, phone, map' },
+      { href: '/admin/manual', label: 'Manual', hint: 'How to use this panel' },
+    ],
+  },
 ];
 
 const PUBLIC_ADMIN = ['/admin/login', '/admin/forgot-password', '/admin/reset-password'];
@@ -65,7 +83,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <p className="font-display text-lg font-extrabold leading-tight text-navy-900">
             School CMS
           </p>
-          <p className="mt-0.5 text-xs text-slate-400">Admin Panel</p>
+          <p className="mt-0.5 text-xs text-slate-400">Admin Panel — website yahi se badalti hai</p>
         </div>
         <Button
           type="button"
@@ -79,26 +97,47 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </Button>
       </div>
       <Separator />
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
-        {MENU.map((m) => {
-          const active =
-            m.href === '/admin' ? pathname === '/admin' : pathname.startsWith(m.href);
-          return (
-            <Link
-              key={m.href}
-              href={m.href}
-              onClick={() => setMenuOpen(false)}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${
-                active
-                  ? 'bg-navy-700 text-white shadow-soft'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-navy-900'
-              }`}
-            >
-              <AdminMark label={m.label} />
-              {m.label}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 overflow-y-auto px-3 py-4">
+        {MENU_GROUPS.map((group) => (
+          <div key={group.heading} className="mb-5 last:mb-0">
+            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+              {group.heading}
+            </p>
+            <div className="space-y-0.5">
+              {group.items.map((m) => {
+                const active =
+                  m.href === '/admin' ? pathname === '/admin' : pathname.startsWith(m.href);
+                return (
+                  <Link
+                    key={m.href}
+                    href={m.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex items-center gap-3 rounded-lg border-l-4 px-3 py-2 transition-colors ${
+                      active
+                        ? 'border-saffron bg-navy-700 text-white shadow-soft'
+                        : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-navy-900'
+                    }`}
+                  >
+                    <AdminMark label={m.label} />
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold leading-tight">
+                        {m.label}
+                      </span>
+                      <span
+                        className={`block truncate text-xs leading-tight ${
+                          active ? 'text-white/70' : 'text-slate-400'
+                        }`}
+                      >
+                        {m.hint}
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
       <Separator />
       <div className="px-4 py-4">
