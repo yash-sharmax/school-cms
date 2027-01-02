@@ -14,6 +14,7 @@ const MARKS: Record<string, ReactNode> = {
   Facilities: (<><path d="M4 20V9.5L12 4l8 5.5V20" /><path d="M2.5 20h19M9.5 20v-5h5v5" /></>),
   'Page Content': (<><path d="M7 3.5h7L19 8v12.5H7Z" /><path d="M14 3.5V8h5M10 12.5h6M10 16h6" /></>),
   Enquiries: (<><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m4 7 8 6 8-6" /></>),
+  Admissions: (<><path d="M12 4 4 7v6c0 4.5 3.4 7 8 8 4.6-1 8-3.5 8-8V7Z" /><path d="m9 12 2.2 2.2L15.5 10" /></>),
   Manual: (<><path d="M12 6.5C10 4.8 7 4.3 4.5 4.8v13.4c2.5-.5 5.5 0 7.5 1.7 2-1.7 5-2.2 7.5-1.7V4.8C17 4.3 14 4.8 12 6.5Z" /><path d="M12 6.5v13.4" /></>),
 };
 

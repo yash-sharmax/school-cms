@@ -20,6 +20,7 @@ export const ui = {
   navContact: { en: 'Contact', hi: 'संपर्क करें' },
   adminLogin: { en: 'Admin Login', hi: 'प्रशासनिक लॉगिन' },
   admissionsOpen: { en: 'Admissions Open', hi: 'प्रवेश प्रारंभ' },
+  admissionsClosed: { en: 'Admissions', hi: 'प्रवेश' },
   menu: { en: 'Menu', hi: 'मेनू' },
 
   // Ticker + hero

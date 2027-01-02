@@ -10,6 +10,11 @@ import {
   FALLBACK_TEACHERS,
 } from './fallback';
 import type { Lang } from './i18n';
+import {
+  ADMISSIONS_CONFIG_SLUG,
+  parseAdmissionsConfig,
+  type AdmissionsConfig,
+} from './admissions';
 import { unstable_cache } from 'next/cache';
 import {
   localizeEvents,
@@ -61,13 +66,20 @@ async function loadSettings(): Promise<SiteSettings> {
   let settings: SiteSettings;
   try {
     const supabase = getPublicClient();
-    const { data, error } = await supabase
-      .from('site_settings')
-      .select('*')
-      .eq('id', 1)
-      .single();
+    const [{ data, error }, configRow] = await Promise.all([
+      supabase.from('site_settings').select('*').eq('id', 1).single(),
+      supabase
+        .from('page_content')
+        .select('body')
+        .eq('slug', ADMISSIONS_CONFIG_SLUG)
+        .maybeSingle(),
+    ]);
     settings =
       error || !data ? FALLBACK_SETTINGS : { ...FALLBACK_SETTINGS, ...data };
+    settings = {
+      ...settings,
+      admissions_open: parseAdmissionsConfig(configRow.data?.body).open,
+    };
   } catch {
     settings = FALLBACK_SETTINGS;
   }
@@ -287,6 +299,24 @@ export async function getGallery(limit?: number, lang: Lang = 'en'): Promise<Gal
 export async function getTeachers(limit?: number, lang: Lang = 'en'): Promise<Teacher[]> {
   return localized(await cached(`teachers:${limit ?? 'all'}`, () => loadTeachers(limit)), localizeTeachers, lang);
 }
+async function loadAdmissionsConfig(): Promise<AdmissionsConfig> {
+  try {
+    const supabase = getPublicClient();
+    const { data, error } = await supabase
+      .from('page_content')
+      .select('body')
+      .eq('slug', ADMISSIONS_CONFIG_SLUG)
+      .maybeSingle();
+    return parseAdmissionsConfig(error ? null : data?.body);
+  } catch {
+    return parseAdmissionsConfig(null);
+  }
+}
+
+export async function getAdmissionsConfig(): Promise<AdmissionsConfig> {
+  return cached('admissions-config', loadAdmissionsConfig);
+}
+
 export async function getFacilities(lang: Lang = 'en'): Promise<Facility[]> {
   return localized(await cached('facilities', loadFacilities), localizeFacilities, lang);
 }

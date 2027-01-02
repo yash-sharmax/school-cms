@@ -57,6 +57,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   show_section_gallery: true,
   show_section_faculty: true,
   show_section_map: true,
+  admissions_open: true,
 };
 
 export const FALLBACK_PAGES: Record<string, PageContent> = {

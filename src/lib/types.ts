@@ -42,6 +42,8 @@ export interface SiteSettings {
   show_section_gallery: boolean;
   show_section_faculty: boolean;
   show_section_map: boolean;
+  // Derived from admissions config (page_content slug admissions-config).
+  admissions_open: boolean;
 }
 
 export type PageSlug =

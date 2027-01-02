@@ -193,8 +193,15 @@ export default function Header({
           <div className="hidden lg:flex items-center gap-2.5 shrink-0 py-1.5">
             {langToggle}
             {pageVisible(settings, 'admissions') && (
-              <Button asChild variant="saffron" size="sm" className="text-[13px] xl:text-sm">
-                <Link href="/admissions">{t(lang, 'admissionsOpen')}</Link>
+              <Button
+                asChild
+                variant={settings.admissions_open ? 'saffron' : 'outline'}
+                size="sm"
+                className="text-[13px] xl:text-sm"
+              >
+                <Link href="/admissions">
+                  {t(lang, settings.admissions_open ? 'admissionsOpen' : 'admissionsClosed')}
+                </Link>
               </Button>
             )}
           </div>

@@ -289,7 +289,7 @@ export default function AdminManualPage() {
         </Section>
 
         <Section id="page-content" title="Page Content">
-          <Controls publicPage="the main text of the About, Academics and Admissions pages." />
+          <Controls publicPage="the main text of the About and Academics pages. (Admissions page ke liye alag Admissions section hai.)" />
           <How>
             <li>Choose a page with the buttons at the top, edit the title and body, then <strong>Save Page</strong>.</li>
             <li>
@@ -298,6 +298,16 @@ export default function AdminManualPage() {
               <code>&lt;strong&gt;</code> for bold text.
             </li>
             <li>Each page also has a Hindi title and Hindi body — see below.</li>
+          </How>
+        </Section>
+
+        <Section id="admissions" title="Admissions">
+          <Controls publicPage="the Admissions page and the Admissions Open button at the top of the website." />
+          <How>
+            <li><strong>Admissions OPEN/CLOSED</strong> switch se admission chalu ya band karein — website par status turant badal jayega.</li>
+            <li>Session, heading, description, steps (har line ek step), documents (har line ek document), dates aur contact note yahi se badlein.</li>
+            <li>Hindi version optional hai — khaali chhodne par English dikhega.</li>
+            <li>Save karne ke liye <strong>Save Admissions</strong> dabayein.</li>
           </How>
         </Section>
 

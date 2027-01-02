@@ -5,44 +5,55 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AdminMark, BurgerMark, CrossMark } from '@/components/admin/marks';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { getBrowserClient } from '@/lib/supabase/browser';
 
 const MENU_GROUPS: {
   heading: string;
-  items: { href: string; label: string; hint: string }[];
+  items: { href: string; label: string }[];
 }[] = [
   {
     heading: 'Main',
     items: [
-      { href: '/admin', label: 'Dashboard', hint: 'Overview and counts' },
-      { href: '/admin/enquiries', label: 'Enquiries', hint: 'Messages from visitors' },
+      { href: '/admin', label: 'Dashboard' },
+      { href: '/admin/enquiries', label: 'Enquiries' },
+      { href: '/admin/admissions', label: 'Admissions' },
     ],
   },
   {
     heading: 'Website Content',
     items: [
-      { href: '/admin/notices', label: 'Notices', hint: 'Notice board on homepage' },
-      { href: '/admin/news', label: 'News', hint: 'News and achievements' },
-      { href: '/admin/events', label: 'Events', hint: 'Upcoming programmes' },
-      { href: '/admin/gallery', label: 'Gallery', hint: 'Photos on the website' },
-      { href: '/admin/teachers', label: 'Faculty', hint: 'Principal and teachers' },
-      { href: '/admin/facilities', label: 'Facilities', hint: 'School facilities list' },
-      { href: '/admin/hero', label: 'Hero Slides', hint: 'Big banner photos on top' },
-      { href: '/admin/pages', label: 'Page Content', hint: 'About, Academics text' },
+      { href: '/admin/notices', label: 'Notices' },
+      { href: '/admin/news', label: 'News' },
+      { href: '/admin/events', label: 'Events' },
+      { href: '/admin/gallery', label: 'Gallery' },
+      { href: '/admin/teachers', label: 'Faculty' },
+      { href: '/admin/facilities', label: 'Facilities' },
+      { href: '/admin/hero', label: 'Hero Slides' },
+      { href: '/admin/pages', label: 'Page Content' },
     ],
   },
   {
     heading: 'Settings & Help',
     items: [
-      { href: '/admin/settings', label: 'Site Settings', hint: 'Name, logo, phone, map' },
-      { href: '/admin/manual', label: 'Manual', hint: 'How to use this panel' },
+      { href: '/admin/settings', label: 'Site Settings' },
+      { href: '/admin/manual', label: 'Manual' },
     ],
   },
 ];
 
 const PUBLIC_ADMIN = ['/admin/login', '/admin/forgot-password', '/admin/reset-password'];
+
+function currentLabel(pathname: string): string {
+  for (const group of MENU_GROUPS) {
+    for (const item of group.items) {
+      if (item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href)) {
+        return item.label;
+      }
+    }
+  }
+  return 'Admin';
+}
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -50,6 +61,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [email, setEmail] = useState('');
   const [ready, setReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
     if (PUBLIC_ADMIN.includes(pathname)) {
@@ -76,34 +88,49 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return <div className="min-h-screen bg-navy-950 font-body">{children}</div>;
   }
 
-  const sidebar = (
-    <>
-      <div className="flex items-start justify-between gap-3 px-5 py-4 lg:py-5">
-        <div>
-          <p className="font-display text-lg font-extrabold leading-tight text-navy-900">
-            School CMS
-          </p>
-          <p className="mt-0.5 text-xs text-slate-400">Admin Panel — website yahi se badalti hai</p>
-        </div>
+  const label = currentLabel(pathname);
+  const initials = (email || 'A').trim().charAt(0).toUpperCase();
+
+  const sidebarContent = (iconOnly: boolean) => (
+    <div className="flex h-full flex-col bg-navy-950 text-white">
+      {/* Brand */}
+      <div className={`flex items-center gap-3 px-4 py-4 ${iconOnly ? 'justify-center px-2' : ''}`}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-saffron font-display text-sm font-extrabold text-navy-950">
+          EB
+        </span>
+        {!iconOnly && (
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-display text-[15px] font-extrabold leading-tight">
+              Bal Vinay Mandir
+            </span>
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
+              School Admin Panel
+            </span>
+          </span>
+        )}
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           size="icon"
           onClick={() => setMenuOpen(false)}
           aria-label="Close menu"
-          className="h-9 w-9 shrink-0 lg:hidden"
+          className="h-9 w-9 shrink-0 text-white hover:bg-white/10 lg:hidden"
         >
           <CrossMark />
         </Button>
       </div>
-      <Separator />
-      <nav className="flex-1 overflow-y-auto px-3 py-4">
+      <div className="mx-4 border-t border-white/10" />
+
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Admin">
         {MENU_GROUPS.map((group) => (
           <div key={group.heading} className="mb-5 last:mb-0">
-            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-              {group.heading}
-            </p>
-            <div className="space-y-0.5">
+            {!iconOnly && (
+              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
+                {group.heading}
+              </p>
+            )}
+            <div className="space-y-1">
               {group.items.map((m) => {
                 const active =
                   m.href === '/admin' ? pathname === '/admin' : pathname.startsWith(m.href);
@@ -113,25 +140,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     href={m.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-lg border-l-4 px-3 py-2 transition-colors ${
+                    title={iconOnly ? m.label : undefined}
+                    className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-semibold transition-colors ${
+                      iconOnly ? 'justify-center px-2' : ''
+                    } ${
                       active
-                        ? 'border-saffron bg-navy-700 text-white shadow-soft'
-                        : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-navy-900'
+                        ? 'bg-white/10 text-white'
+                        : 'text-white/70 hover:bg-white/5 hover:text-white'
                     }`}
                   >
-                    <AdminMark label={m.label} />
-                    <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold leading-tight">
-                        {m.label}
-                      </span>
-                      <span
-                        className={`block truncate text-xs leading-tight ${
-                          active ? 'text-white/70' : 'text-slate-400'
-                        }`}
-                      >
-                        {m.hint}
-                      </span>
+                    {active && (
+                      <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r bg-saffron" aria-hidden />
+                    )}
+                    <span className={active ? 'text-saffron' : 'text-white/55'}>
+                      <AdminMark label={m.label} />
                     </span>
+                    {!iconOnly && <span className="truncate">{m.label}</span>}
                   </Link>
                 );
               })}
@@ -139,63 +163,119 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         ))}
       </nav>
-      <Separator />
-      <div className="px-4 py-4">
-        <p className="mb-2.5 truncate text-xs text-slate-400">
-          Signed in as {email || '…'}
-        </p>
-        <div className="flex gap-2">
-          <Button asChild variant="outline" size="sm" className="flex-1">
-            <Link href="/" target="_blank">
-              View Website
+
+      {/* Sidebar footer */}
+      <div className="border-t border-white/10 px-4 py-4">
+        {!iconOnly && (
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-700 text-sm font-bold">
+              {initials}
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13px] font-semibold leading-tight">Administrator</span>
+              <span className="block truncate text-xs text-white/55">{email || '…'}</span>
+            </span>
+          </div>
+        )}
+        <div className={`flex gap-2 ${iconOnly ? 'flex-col' : ''}`}>
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="flex-1 border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"
+          >
+            <Link href="/" target="_blank" title="View Website">
+              {iconOnly ? '↗' : 'View Website'}
             </Link>
           </Button>
           <Button
             type="button"
             size="sm"
             onClick={signOut}
-            className="flex-1 bg-navy-950 hover:bg-navy-900"
+            title="Sign Out"
+            className="flex-1 bg-saffron font-bold text-navy-950 hover:bg-saffron-light"
           >
-            Sign Out
+            {iconOnly ? '⏻' : 'Sign Out'}
           </Button>
         </div>
       </div>
-    </>
+    </div>
   );
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-slate-100 font-body text-slate-800 lg:flex-row">
-      {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
-        <span className="font-display font-bold text-navy-900">School CMS</span>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={menuOpen}
-        >
-          <BurgerMark />
-        </Button>
-      </div>
-
-      {/* Desktop sidebar */}
-      <aside className="hidden shrink-0 flex-col border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:w-64">
-        {sidebar}
+    <div className="flex min-h-screen bg-slate-100 font-body text-slate-800">
+      {/* Desktop sidebar — collapsible to icon rail */}
+      <aside
+        className={`sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 lg:block ${
+          collapsed ? 'w-[72px]' : 'w-64'
+        }`}
+      >
+        {sidebarContent(collapsed)}
       </aside>
 
-      {/* Mobile side panel — shadcn Sheet, slides in from the left */}
+      {/* Mobile side panel */}
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent aria-describedby={undefined}>
+        <SheetContent aria-describedby={undefined} className="bg-navy-950 p-0">
           <SheetTitle className="sr-only">Admin menu</SheetTitle>
-          {sidebar}
+          {sidebarContent(false)}
         </SheetContent>
       </Sheet>
 
-      <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        {ready ? children : <p className="text-slate-400">Checking sign-in…</p>}
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            className="lg:hidden"
+          >
+            <BurgerMark />
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => setCollapsed((v) => !v)}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            className="hidden lg:inline-flex"
+          >
+            <BurgerMark />
+          </Button>
+          <nav aria-label="Breadcrumb" className="min-w-0 text-sm">
+            <ol className="flex items-center gap-1.5">
+              <li>
+                <Link href="/admin" className="font-semibold text-slate-500 hover:text-navy-800">
+                  Admin
+                </Link>
+              </li>
+              <li aria-hidden className="text-slate-300">/</li>
+              <li aria-current="page" className="truncate font-bold text-navy-900">
+                {label}
+              </li>
+            </ol>
+          </nav>
+          <div className="ml-auto flex items-center gap-3">
+            <span className="hidden text-sm text-slate-500 md:block">
+              Govt School of Excellence Bal Vinay Mandir, Indore
+            </span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-700 text-sm font-bold text-white" title={email}>
+              {initials}
+            </span>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          {ready ? children : <p className="text-slate-400">Checking sign-in…</p>}
+        </main>
+
+        <footer className="border-t border-slate-200 bg-white px-4 py-3 text-center text-xs text-slate-400 sm:px-6">
+          School CMS Admin — changes publish on the live website immediately.
+        </footer>
+      </div>
     </div>
   );
 }
