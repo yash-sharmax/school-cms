@@ -201,7 +201,7 @@ export default function AdminSettingsPage() {
 
         <div className={cardCls}>
           <h2 className="font-display font-bold text-lg text-navy-900 mb-1">
-            Hindi Versions (for the हिंदी toggle on the website)
+            Hindi Versions (for the Hindi toggle on the website)
           </h2>
           <p className="text-sm text-slate-500 mb-4">
             Use <strong>Auto-translate</strong> to create a Hindi draft from the

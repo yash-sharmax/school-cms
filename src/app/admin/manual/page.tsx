@@ -274,7 +274,7 @@ export default function AdminManualPage() {
           <Controls publicPage="the Faculty page and the faculty preview on the homepage." />
           <How>
             <li>Add each teacher with name, role (Principal, PGT Hindi, TGT Maths…), subject, qualification and a photo.</li>
-            <li>Sequence badalne ke liye Faculty list me naam ke saamne wale <strong>dots wale handle</strong> ko pakad kar upar-neeche drag karein (playlist ki tarah) — Principal ko sabse upar (1) rakhein. Chhodte hi order save ho jata hai.</li>
+            <li>To change the sequence, drag the <strong>dotted handle</strong> beside a name in the Faculty list up or down (like a playlist) — keep the Principal at the top (1). The order saves as soon as you drop it.</li>
             <li>Names are never translated; role, subject and qualification have Hindi fields.</li>
             <li>Untick <strong>Show on website</strong> for staff who have left, instead of deleting them.</li>
           </How>
@@ -289,7 +289,7 @@ export default function AdminManualPage() {
         </Section>
 
         <Section id="page-content" title="Page Content">
-          <Controls publicPage="the main text of the About and Academics pages. (Admissions page ke liye alag Admissions section hai.)" />
+          <Controls publicPage="the main text of the About and Academics pages. (The Admissions page has its own separate Admissions section.)" />
           <How>
             <li>Choose a page with the buttons at the top, edit the title and body, then <strong>Save Page</strong>.</li>
             <li>
@@ -304,10 +304,10 @@ export default function AdminManualPage() {
         <Section id="admissions" title="Admissions">
           <Controls publicPage="the Admissions page and the Admissions Open button at the top of the website." />
           <How>
-            <li><strong>Admissions OPEN/CLOSED</strong> switch se admission chalu ya band karein — website par status turant badal jayega.</li>
-            <li>Session, heading, description, steps (har line ek step), documents (har line ek document), dates aur contact note yahi se badlein.</li>
-            <li>Hindi version optional hai — khaali chhodne par English dikhega.</li>
-            <li>Save karne ke liye <strong>Save Admissions</strong> dabayein.</li>
+            <li>Use the <strong>Admissions OPEN/CLOSED</strong> switch to open or close admissions — the status on the website changes immediately.</li>
+            <li>Edit the session, heading, description, steps (one step per line), documents (one document per line), dates and contact note from here.</li>
+            <li>The Hindi version is optional — if left blank, English is shown.</li>
+            <li>Click <strong>Save Admissions</strong> to save.</li>
           </How>
         </Section>
 
@@ -322,7 +322,7 @@ export default function AdminManualPage() {
         </Section>
 
         <Section id="bilingual" title="English + Hindi (Bilingual System)">
-          <Controls publicPage="the EN | हिंदी switch in the website header. Visitors can read the whole website in Hindi; their choice is remembered in their browser." />
+          <Controls publicPage="the EN | Hindi switch in the website header. Visitors can read the whole website in Hindi; their choice is remembered in their browser." />
           <p>
             Almost every text in the admin panel has a <strong>Hindi version</strong>{' '}
             field next to the English one — notices, news, events, hero slides,
@@ -381,7 +381,7 @@ export default function AdminManualPage() {
             <li>
               <strong>After every change,</strong> open the public website
               (View Website in the menu) and check how it looks — also switch
-              to हिंदी once to review the Hindi version.
+              to Hindi once to review the Hindi version.
             </li>
             <li>
               <strong>Hide, don&apos;t delete:</strong> when in doubt, untick

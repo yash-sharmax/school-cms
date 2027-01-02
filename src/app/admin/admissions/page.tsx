@@ -99,8 +99,8 @@ export default function AdminAdmissionsPage() {
     <div>
       <h1 className="font-display font-bold text-[28px] text-navy-900">Admissions</h1>
       <p className="text-slate-500 mt-1 mb-6 max-w-2xl">
-        Admission open/closed aur Admissions page ki saari jaankari yahi se
-        manage hoti hai. Save karte hi website par turant update ho jayega.
+        Manage admissions open/closed and all Admissions page information from
+        here. Saving updates the website immediately.
       </p>
 
       <form onSubmit={save} className="space-y-5">
@@ -112,9 +112,9 @@ export default function AdminAdmissionsPage() {
                 Admissions Status
               </h2>
               <p className="text-sm text-slate-500 mt-1 max-w-lg">
-                ON karne par website ke upar “Admissions Open” button aur page
-                par green status dikhega. OFF karne par “Admissions are
-                currently closed” dikhega.
+                When ON, the “Admissions Open” button appears in the website header
+                and a green status shows on the page. When OFF, “Admissions are
+                currently closed” is shown.
               </p>
             </div>
             <Button
@@ -165,14 +165,14 @@ export default function AdminAdmissionsPage() {
         <div className="bg-white rounded-xl border border-slate-200 shadow-card p-5 sm:p-6">
           <h2 className="font-display font-bold text-lg text-navy-900">Page Sections</h2>
           <div className="grid lg:grid-cols-2 gap-4 mt-4">
-            <Field label="How to Apply — Steps" hint="Har line me ek step likhein. Page par number ke saath dikhenge.">
+            <Field label="How to Apply — Steps" hint="Write one step per line. They appear numbered on the page.">
               <Textarea
                 rows={7}
                 value={config.steps}
                 onChange={(e) => set('steps', e.target.value)}
               />
             </Field>
-            <Field label="Documents Required" hint="Har line me ek document likhein.">
+            <Field label="Documents Required" hint="Write one document per line.">
               <Textarea
                 rows={7}
                 value={config.documents}
@@ -186,7 +186,7 @@ export default function AdminAdmissionsPage() {
                 onChange={(e) => set('dates_note', e.target.value)}
               />
             </Field>
-            <Field label="Contact Note" hint="Page ke side wale box me dikhega.">
+            <Field label="Contact Note" hint="Shown in the side box on the page.">
               <Textarea
                 rows={4}
                 value={config.contact_note}
@@ -200,7 +200,7 @@ export default function AdminAdmissionsPage() {
         <div className="bg-white rounded-xl border border-slate-200 shadow-card p-5 sm:p-6">
           <h2 className="font-display font-bold text-lg text-navy-900">Hindi Version (optional)</h2>
           <p className="text-sm text-slate-500 mt-1">
-            Khaali chhodne par Hindi page par English text dikhega.
+            If left blank, the Hindi page shows the English text.
           </p>
           <div className="grid lg:grid-cols-2 gap-4 mt-4">
             <Field label="Heading (Hindi)">
@@ -209,10 +209,10 @@ export default function AdminAdmissionsPage() {
             <Field label="Description (Hindi)">
               <Textarea rows={3} value={config.description_hi} onChange={(e) => set('description_hi', e.target.value)} />
             </Field>
-            <Field label="Steps (Hindi)" hint="Har line me ek step.">
+            <Field label="Steps (Hindi)" hint="One step per line.">
               <Textarea rows={6} value={config.steps_hi} onChange={(e) => set('steps_hi', e.target.value)} />
             </Field>
-            <Field label="Documents (Hindi)" hint="Har line me ek document.">
+            <Field label="Documents (Hindi)" hint="One document per line.">
               <Textarea rows={6} value={config.documents_hi} onChange={(e) => set('documents_hi', e.target.value)} />
             </Field>
             <Field label="Dates & Notes (Hindi)">
@@ -230,7 +230,7 @@ export default function AdminAdmissionsPage() {
             <div>
               <h2 className="font-display font-bold text-lg text-navy-900">Extra Information</h2>
               <p className="text-sm text-slate-500 mt-1">
-                Upar ke sections ke neeche extra text (basic HTML allowed).
+                Extra text below the sections above (basic HTML allowed).
               </p>
             </div>
             <label className="flex items-center gap-2.5 font-semibold text-[15px] text-slate-700 cursor-pointer">
@@ -240,7 +240,7 @@ export default function AdminAdmissionsPage() {
                 onChange={(e) => set('show_extra', e.target.checked)}
                 className="w-5 h-5 accent-[#173F70]"
               />
-              Page par dikhao
+              Show on page
             </label>
           </div>
           <div className="grid lg:grid-cols-2 gap-4 mt-4">

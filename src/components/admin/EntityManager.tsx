@@ -416,9 +416,9 @@ export default function EntityManager({
 
       {reorderable && rows.length > 1 && (
         <p className="text-sm text-slate-500 mb-4">
-          Sequence badalne ke liye naam ke saamne wale <strong>dots wale handle</strong> ko
-          pakad kar upar-neeche drag karein (playlist ki tarah) — chhodte hi naya
-          order save ho jata hai aur website par wahi dikhta hai.
+          To change the sequence, drag the <strong>dotted handle</strong> beside a name
+          up or down (like a playlist) — the new order saves when you drop it
+          and is what visitors see on the website.
         </p>
       )}
 
@@ -484,9 +484,9 @@ export default function EntityManager({
       ) : (
         <>
         <p className="text-sm font-semibold text-slate-500 mb-3">
-          {rows.length} {rows.length === 1 ? 'item' : 'items'} — website par yahi
-          dikhte hain. Badalne ke liye <strong>Edit</strong>, hatane ke liye{' '}
-          <strong>Delete</strong> dabayein.
+          {rows.length} {rows.length === 1 ? 'item' : 'items'} — these are shown
+          on the website. Click <strong>Edit</strong> to change,{' '}
+          <strong>Delete</strong> to remove.
         </p>
         <ul className="space-y-2.5">
           {rows.map((row, index) => (
@@ -512,7 +512,7 @@ export default function EntityManager({
                   <button
                     type="button"
                     aria-label={`Drag to reorder ${listLabel(row)}`}
-                    title="Pakad kar drag karein"
+                    title="Drag to reorder"
                     disabled={savingOrder}
                     onPointerDown={(e) => onGripDown(e, row)}
                     onPointerMove={onGripMove}

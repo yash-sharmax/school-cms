@@ -117,7 +117,7 @@ export default function AdminDashboard() {
                   : 'Admissions CLOSED'}
             </span>
             <span className="block text-sm text-slate-500">
-              Open/closed aur Admissions page yahi se manage karein →
+              Manage open/closed and the Admissions page here →
             </span>
           </span>
         </Link>
@@ -195,7 +195,7 @@ export default function AdminDashboard() {
           </Link>
         </div>
         {recent.length === 0 ? (
-          <p className="text-slate-500 mt-3">Abhi koi enquiry nahi aayi hai.</p>
+          <p className="text-slate-500 mt-3">No enquiries yet.</p>
         ) : (
           <ul className="mt-3 divide-y divide-slate-100">
             {recent.map((e) => (
@@ -229,8 +229,8 @@ export default function AdminDashboard() {
         <h2 className="font-display font-bold text-xl text-saffron-light">Getting started</h2>
         <ol className="list-decimal pl-5 mt-3 space-y-1.5 text-white/85 text-[15px]">
           <li>
-            In <strong>Admissions</strong>, admission open/closed karein aur
-            steps, documents, dates update karein.
+            In <strong>Admissions</strong>, open or close admissions and
+            update steps, documents and dates.
           </li>
           <li>
             In <strong>Site Settings</strong>, check the school name, logo,

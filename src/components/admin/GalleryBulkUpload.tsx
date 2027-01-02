@@ -146,7 +146,7 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
           <Input
             value={captionHi}
             onChange={(e) => setCaptionHi(e.target.value)}
-            placeholder="हिंदी कैप्शन (वैकल्पिक)"
+            placeholder="Hindi caption (optional)"
             
           />
         </div>

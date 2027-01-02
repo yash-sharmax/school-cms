@@ -101,7 +101,7 @@ export default function AdminPagesPage() {
         Page Content
       </h1>
       <p className="text-slate-500 mt-1 mb-6">
-        Text for the About and Academics pages. Admissions page ab alag Admissions section se manage hota hai. Basic HTML is
+        Text for the About and Academics pages. The Admissions page is managed from the separate Admissions section. Basic HTML is
         supported — <code>&lt;p&gt;</code> for paragraphs,{' '}
         <code>&lt;ul&gt;&lt;li&gt;</code> for lists, <code>&lt;strong&gt;</code>{' '}
         for bold. Each page also has a Hindi version (see the Manual for how
