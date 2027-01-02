@@ -110,8 +110,12 @@ export const ui = {
   // Contact form
   yourName: { en: 'Your Name', hi: 'आपका नाम' },
   fullNamePlaceholder: { en: 'Full name', hi: 'पूरा नाम' },
-  phone: { en: 'Phone', hi: 'फ़ोन' },
-  mobilePlaceholder: { en: 'Mobile number', hi: 'मोबाइल नंबर' },
+  phone: { en: 'Mobile Number', hi: 'मोबाइल नंबर' },
+  mobilePlaceholder: { en: '10-digit mobile number', hi: '10 अंकों का मोबाइल नंबर' },
+  phoneError: {
+    en: 'Please enter a valid 10-digit mobile number.',
+    hi: 'कृपया सही 10 अंकों का मोबाइल नंबर डालें।',
+  },
   email: { en: 'Email', hi: 'ईमेल' },
   message: { en: 'Message', hi: 'संदेश' },
   messagePlaceholder: {

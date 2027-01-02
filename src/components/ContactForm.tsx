@@ -13,11 +13,18 @@ import { t, type Lang } from '@/lib/i18n';
 export default function ContactForm({ lang = 'en' }: { lang?: Lang }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', website: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [phoneError, setPhoneError] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     // Honeypot: real visitors never see/fill this field; bots do.
     if (form.website) { setStatus('sent'); return; }
+    // Indian mobile: exactly 10 digits, starting 6-9.
+    if (!/^[6-9]\d{9}$/.test(form.phone.trim())) {
+      setPhoneError(true);
+      return;
+    }
+    setPhoneError(false);
     setStatus('sending');
     try {
       const supabase = getBrowserClient();
@@ -67,12 +74,33 @@ export default function ContactForm({ lang = 'en' }: { lang?: Lang }) {
           />
         </div>
         <div>
-          <Label>{t(lang, 'phone')}</Label>
+          <Label>{t(lang, 'phone')} *</Label>
           <Input
+            required
+            type="tel"
             value={form.phone}
-            onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder={t(lang, 'mobilePlaceholder')} maxLength={20} autoComplete="tel" inputMode="tel"
+            onChange={(e) => {
+              setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 10) });
+              setPhoneError(false);
+            }}
+            onBlur={() => {
+              if (form.phone && !/^[6-9]\d{9}$/.test(form.phone)) setPhoneError(true);
+            }}
+            placeholder={t(lang, 'mobilePlaceholder')}
+            maxLength={10}
+            minLength={10}
+            pattern="[6-9][0-9]{9}"
+            title={t(lang, 'phoneError')}
+            autoComplete="tel"
+            inputMode="numeric"
+            aria-invalid={phoneError}
+            className={phoneError ? 'border-clay focus-visible:ring-clay/40' : undefined}
           />
+          {phoneError && (
+            <p className="text-clay font-semibold text-sm mt-1.5 flex items-center gap-1.5">
+              <Mark name="alert" className="w-4 h-4 shrink-0" /> {t(lang, 'phoneError')}
+            </p>
+          )}
         </div>
       </div>
       <div>
