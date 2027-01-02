@@ -14,7 +14,7 @@
 --   * Name in MP govt records "GOVT. EXCELLENCE HSS BALVINAY
 --     INDORE", Classes 1 to 12, UDISE 23260104013:
 --     eqip.org.in (MP) + vimarsh.mp.gov.in
---   * Address 7, Nehru Park Road, Vallabh Nagar + coordinates
+--   * Address Nehru Park, Shivaji Nagar + coordinates
 --     22.724576, 75.869898: school place listing; PIN 452003:
 --     Vallabhnagar post office records
 --   * Email excellencebalvinaymandir@gmail.com: Atal Innovation
@@ -55,11 +55,11 @@ insert into public.site_settings (
   'Govt School of Excellence Bal Vinay Mandir (शासकीय उत्कृष्ट बाल विनय मंदिर), Nehru Park Road, Indore is a government higher secondary school of the Department of Education, Madhya Pradesh. Affiliated to the MP Board and teaching Classes 1 to 12 in English medium, it is the city''s first government Excellence English-medium school — known for merit-list results and disciplined teaching.',
   'excellencebalvinaymandir@gmail.com',
   '',  -- PLACEHOLDER: official phone not found on any govt source — admin to add
-  '7, Nehru Park Road, Vallabh Nagar',
+  'Nehru Park, Shivaji Nagar',
   'Indore',
   'Madhya Pradesh',
-  '452003',
-  'Government Bal Vinay Mandir Higher Secondary School, Park Road, Pardesipura, opposite SGSITS, Indore 452003',
+  '452001',
+  'Government HSS Excellence Bal Vinay Mandir, Nehru Park, Shivaji Nagar, Indore 452001@22.7239,75.8697',
   '',
   '', '', '', '',
   '',  -- PLACEHOLDER: see history note in About page

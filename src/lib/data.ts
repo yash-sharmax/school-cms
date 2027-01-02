@@ -71,6 +71,15 @@ async function loadSettings(): Promise<SiteSettings> {
   } catch {
     settings = FALLBACK_SETTINGS;
   }
+  // Legacy seeded address was wrong: the school is at Nehru Park,
+  // Shivaji Nagar, Indore 452001. Correct only the old seeded values —
+  // any other address/pincode saved by admin in Site Settings wins.
+  if (settings.address?.trim() === '7, Nehru Park Road, Vallabh Nagar') {
+    settings = { ...settings, address: 'Nehru Park, Shivaji Nagar' };
+    if (settings.pincode?.trim() === '452003') {
+      settings = { ...settings, pincode: '452001' };
+    }
+  }
   return settings;
 }
 
@@ -286,15 +295,18 @@ export async function getFacilities(lang: Lang = 'en'): Promise<Facility[]> {
 // the school's name + address + city from settings.
 export function mapQuery(settings: SiteSettings): string {
   const q = (settings.map_query || '').trim();
-  // Legacy seeded query pinned the wrong place on Google Maps (several
+  // Legacy seeded queries pinned the wrong place on Google Maps (several
   // similarly named Bal Vinay Mandir schools exist in Indore). The Govt
-  // Excellence school is on Park Road, Pardesipura, opposite SGSITS.
-  // An admin can still override by saving any other map query / embed URL.
+  // Excellence school is at Nehru Park, Shivaji Nagar, Indore 452001
+  // (UDISE-based pin 22.7239, 75.8697). An admin can still override by
+  // saving any other map query / embed URL in Site Settings.
   if (
     q ===
-    'School of Excellence Bal Vinay Mandir, Nehru Park Road, Vallabh Nagar, Indore'
+      'School of Excellence Bal Vinay Mandir, Nehru Park Road, Vallabh Nagar, Indore' ||
+    q ===
+      'Government Bal Vinay Mandir Higher Secondary School, Park Road, Pardesipura, opposite SGSITS, Indore 452003'
   ) {
-    return 'Government Bal Vinay Mandir Higher Secondary School, Park Road, Pardesipura, opposite SGSITS, Indore 452003';
+    return 'Government HSS Excellence Bal Vinay Mandir, Nehru Park, Shivaji Nagar, Indore 452001@22.7239,75.8697';
   }
   if (q) return q;
   return [settings.school_name, settings.address, settings.city]
