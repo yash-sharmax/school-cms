@@ -88,10 +88,14 @@ export default function Hero({
                   key={s.id}
                   onClick={() => setIndex(i)}
                   aria-label={`Slide ${i + 1}`}
-                  className={`h-[3px] rounded-full transition-all ${
-                    i === index ? 'w-11 bg-saffron' : 'w-5 bg-white/40 hover:bg-white/70'
-                  }`}
-                />
+                  className="flex h-6 items-center"
+                >
+                  <span
+                    className={`block h-[3px] rounded-full transition-all ${
+                      i === index ? 'w-11 bg-saffron' : 'w-5 bg-white/50 hover:bg-white/80'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           )}
@@ -104,12 +108,12 @@ export default function Hero({
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={`py-6 pr-4 ${i > 0 ? 'border-l border-white/10 pl-5' : ''}`}
+                className={`py-6 pr-4 ${i % 2 === 1 ? 'border-l border-white/10 pl-5' : ''} ${i > 0 ? 'lg:border-l lg:border-white/10 lg:pl-5' : ''}`}
               >
                 <p className="font-display font-extrabold text-[26px] sm:text-[34px] leading-none text-saffron-light">
                   {s.value}
                 </p>
-                <p className="text-white/60 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase mt-2">
+                <p className="text-white/80 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase mt-2">
                   {s.label}
                 </p>
               </div>

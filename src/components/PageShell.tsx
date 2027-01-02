@@ -25,11 +25,11 @@ export default function PageShell({
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] max-w-3xl">
             {title}
           </h1>
-          <p className="mt-5 text-sm text-white/55 font-medium">
+          <p className="mt-5 text-sm text-white/80 font-medium">
             <Link href="/" className="hover:text-saffron-light transition-colors">
               {t(lang, 'navHome')}
             </Link>
-            <span className="mx-2 text-white/30">/</span>
+            <span className="mx-2 text-white/60">/</span>
             <span className="text-white/85">{title}</span>
           </p>
         </div>

@@ -126,7 +126,7 @@ export default function GalleryGrid({
                   {current.caption && (
                     <p className="truncate font-display font-bold text-white">{current.caption}</p>
                   )}
-                  <p className="mt-0.5 flex items-center justify-center gap-2 text-xs font-semibold text-white/60">
+                  <p className="mt-0.5 flex items-center justify-center gap-2 text-xs font-semibold text-white/80">
                     {(openIndex ?? 0) + 1} / {items.length}
                     {current.category && <Badge variant="saffron">{current.category}</Badge>}
                   </p>

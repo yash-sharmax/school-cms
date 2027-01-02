@@ -51,7 +51,7 @@ export default async function FacultyPage({ params }: { params: { lang: string }
               </p>
             )}
             {tc.qualification && (
-              <p className="text-slate-400 text-xs mt-1.5">
+              <p className="text-slate-500 text-xs mt-1.5">
                 {pick(lang, tc.qualification, tc.qualification_hi)}
               </p>
             )}

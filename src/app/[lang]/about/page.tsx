@@ -52,7 +52,7 @@ export default async function AboutPage({ params }: { params: { lang: string } }
                     key={f.label}
                     className="flex justify-between gap-4 border-b border-white/10 pb-3 last:border-0 last:pb-0"
                   >
-                    <dt className="text-white/55 text-sm font-semibold">
+                    <dt className="text-white/75 text-sm font-semibold">
                       {f.label}
                     </dt>
                     <dd className="font-bold text-right">{f.value}</dd>

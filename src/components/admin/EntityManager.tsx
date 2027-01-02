@@ -296,7 +296,7 @@ export default function EntityManager({
     const busy = translating === hiKey;
     return (
       <div className="rounded-lg bg-navy-50/70 border border-navy-100 px-3.5 py-3 mt-1">
-        <div className="flex items-center justify-between gap-3 mb-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-1.5">
           <Label className="mb-0">
             {f.hindiLabel || `${f.label} (Hindi)`}
           </Label>
@@ -519,7 +519,7 @@ export default function EntityManager({
                     onPointerUp={() => onGripUp(false)}
                     onPointerCancel={() => onGripUp(true)}
                     onKeyDown={(e) => onGripKey(e, index)}
-                    className={`group w-8 h-10 -ml-1 rounded-lg flex items-center justify-center touch-none select-none focus:outline-none focus:ring-2 focus:ring-navy-600/40 disabled:opacity-40 ${
+                    className={`group w-8 h-10 -ml-1 rounded-lg flex items-center justify-center touch-none select-none focus:outline-none focus:ring-2 focus:ring-navy-600/40 disabled:opacity-60 ${
                       drag?.id === String(row.id) ? 'cursor-grabbing bg-navy-50' : 'cursor-grab hover:bg-slate-50'
                     }`}
                   >

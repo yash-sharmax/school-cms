@@ -144,7 +144,7 @@ export default function Header({
                   <MailMark className="w-3.5 h-3.5" aria-hidden /> {settings.email}
                 </a>
               )}
-              <span className="hidden md:inline text-white/55">{settings.board_name}</span>
+              <span className="hidden md:inline text-white/80">{settings.board_name}</span>
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function Header({
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex flex-nowrap items-center flex-1 min-w-0 overflow-x-auto">
+          <nav className="hidden lg:flex flex-nowrap items-center flex-1 min-w-0 overflow-x-auto no-scrollbar">
             {nav.map((item) => {
               const active = pathname === item.href;
               return (

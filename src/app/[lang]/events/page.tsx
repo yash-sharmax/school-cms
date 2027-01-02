@@ -87,7 +87,7 @@ export default async function EventsPage({ params }: { params: { lang: string } 
           <h2 className="font-display font-bold text-2xl text-navy-900 mt-14 mb-6">
             {t(lang, 'pastEvents')}
           </h2>
-          <div className="grid md:grid-cols-2 gap-5 opacity-75">
+          <div className="grid md:grid-cols-2 gap-5 opacity-90">
             {past.map((ev) => renderEvent(ev, lang))}
           </div>
         </>

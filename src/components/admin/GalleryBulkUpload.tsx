@@ -166,8 +166,9 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
       <div className="flex flex-wrap items-center gap-3 mt-4">
         <Button
           type="button"
+          variant="outline"
           onClick={() => fileRef.current?.click()}
-          className="rounded-lg font-semibold px-4 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+          className="rounded-lg font-semibold px-4 py-2.5 bg-white border-slate-300 text-navy-800 hover:bg-navy-50"
         >
           Choose files…
         </Button>
@@ -193,8 +194,9 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
         {queue.length > 0 && !running && (
           <Button
             type="button"
+            variant="ghost"
             onClick={() => setQueue([])}
-            className="font-semibold text-sm text-slate-500 hover:underline"
+            className="font-semibold text-sm text-slate-600 hover:bg-slate-100 hover:underline"
           >
             Clear list
           </Button>

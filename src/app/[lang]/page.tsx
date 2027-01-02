@@ -114,7 +114,7 @@ export default async function HomePage({ params }: { params: { lang: string } })
                         {pick(lang, n.title, n.title_hi)}
                       </p>
                       <div className="col-start-2 sm:col-start-auto sm:text-right shrink-0">
-                        <p className="text-sm text-slate-400 whitespace-nowrap">
+                        <p className="text-sm text-slate-500 whitespace-nowrap">
                           {formatDate(n.created_at, lang)}
                         </p>
                         {n.link_url && (
@@ -257,7 +257,7 @@ export default async function HomePage({ params }: { params: { lang: string } })
                   <h3 className="font-display font-bold text-lg mt-3.5">
                     {pick(lang, f.title, f.title_hi)}
                   </h3>
-                  <p className="text-sm text-white/65 mt-1.5 leading-relaxed">
+                  <p className="text-sm text-white/80 mt-1.5 leading-relaxed">
                     {pick(lang, f.description, f.description_hi)}
                   </p>
                 </div>

@@ -83,10 +83,11 @@ function Toggle({
   return (
     <Button
       type="button"
+      variant="outline"
       role="switch"
       aria-checked={value}
       onClick={() => onChange(!value)}
-      className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3.5 py-2.5 hover:border-navy-200 transition-colors text-left"
+      className="flex w-full items-center justify-between gap-3 rounded-lg border-slate-300 bg-white px-3.5 py-2.5 text-slate-800 hover:border-navy-300 hover:bg-navy-50 text-left"
     >
       <span className="text-[15px] font-medium text-slate-700">{label}</span>
       <span
@@ -215,7 +216,7 @@ export default function AdminSettingsPage() {
                 key={pair.hi}
                 className="rounded-lg bg-navy-50/70 border border-navy-100 px-3.5 py-3"
               >
-                <div className="flex items-center justify-between gap-3 mb-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-1.5">
                   <label className="block text-sm font-semibold text-slate-700">
                     {pair.label}
                   </label>

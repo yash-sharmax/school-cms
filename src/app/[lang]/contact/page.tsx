@@ -52,7 +52,7 @@ export default async function ContactPage({ params }: { params: { lang: string }
               <li className="flex items-center gap-2">
                 <span className="text-saffron-light shrink-0"><Mark name="gradCap" className="w-4 h-4" /></span> {settings.board_name}
               </li>
-              <li className="text-white/60 text-sm">{settings.affiliation}</li>
+              <li className="text-white/80 text-sm">{settings.affiliation}</li>
             </ul>
           </div>
           <div className="rounded-2xl overflow-hidden shadow-card ring-1 ring-slate-900/10">

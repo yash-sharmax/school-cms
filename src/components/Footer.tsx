@@ -75,7 +75,7 @@ export default function Footer({
           <p className="mt-1.5 text-saffron-light/90 text-sm font-medium">
             {pick(lang, settings.tagline, settings.tagline_hi)}
           </p>
-          <p className="mt-4 text-white/65 text-sm leading-relaxed line-clamp-4">
+          <p className="mt-4 text-white/80 text-sm leading-relaxed line-clamp-4">
             {pick(lang, settings.about_short, settings.about_short_hi)}
           </p>
           {socials.length > 0 && (
@@ -100,7 +100,7 @@ export default function Footer({
           <h4 className="text-saffron-light font-bold tracking-[0.18em] text-xs uppercase mb-4">
             {t(lang, 'quickLinks')}
           </h4>
-          <ul className="space-y-2.5 text-sm text-white/70">
+          <ul className="space-y-2.5 text-sm text-white/85">
             {quickLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-saffron-light transition-colors">
@@ -115,7 +115,7 @@ export default function Footer({
           <h4 className="text-saffron-light font-bold tracking-[0.18em] text-xs uppercase mb-4">
             {t(lang, 'updates')}
           </h4>
-          <ul className="space-y-2.5 text-sm text-white/70">
+          <ul className="space-y-2.5 text-sm text-white/85">
             {updateLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-saffron-light transition-colors">
@@ -130,7 +130,7 @@ export default function Footer({
           <h4 className="text-saffron-light font-bold tracking-[0.18em] text-xs uppercase mb-4">
             {t(lang, 'reachUs')}
           </h4>
-          <ul className="space-y-3 text-sm text-white/70 leading-relaxed">
+          <ul className="space-y-3 text-sm text-white/85 leading-relaxed">
             <li className="flex items-start gap-2">
               <span className="text-saffron-light mt-0.5 shrink-0"><Mark name="mapPin" className="w-4 h-4" /></span>
               <span>
@@ -160,7 +160,7 @@ export default function Footer({
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap gap-2 items-center justify-between text-xs text-white/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap gap-2 items-center justify-between text-xs text-white/75">
           <p>
             © {new Date().getFullYear()}{' '}
             {pick(lang, settings.school_name, settings.school_name_hi)},{' '}

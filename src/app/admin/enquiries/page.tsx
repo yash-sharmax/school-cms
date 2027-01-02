@@ -125,9 +125,11 @@ export default function AdminEnquiriesPage() {
                         {deletingId === item.id ? 'Deleting…' : 'Delete'}
                       </Button>
                       <Button
+                        variant="outline"
+                        size="sm"
                         onClick={() => setConfirmId(null)}
                         disabled={deletingId === item.id}
-                        className="text-sm font-semibold text-slate-600 border border-slate-300 rounded-lg px-3 py-1.5 hover:bg-slate-50 disabled:opacity-60"
+                        className="bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
                       >
                         Cancel
                       </Button>
@@ -135,18 +137,22 @@ export default function AdminEnquiriesPage() {
                   ) : (
                     <>
                       <Button
+                        variant="outline"
+                        size="sm"
                         onClick={() => toggleRead(item)}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 border border-slate-300 rounded-lg px-3 py-1.5 hover:bg-slate-50"
+                        className="bg-white text-navy-800 border-slate-300 hover:bg-navy-50"
                       >
                         {!item.is_read && <TickMark />}
                         {item.is_read ? 'Mark Unread' : 'Mark Read'}
                       </Button>
                       <Button
+                        variant="outline"
+                        size="sm"
                         onClick={() => {
                           setMsg('');
                           setConfirmId(item.id);
                         }}
-                        className="text-sm font-semibold text-clay border border-red-200 rounded-lg px-3 py-1.5 hover:bg-red-50"
+                        className="bg-white text-clay border-red-200 hover:bg-red-50 hover:text-clay"
                       >
                         Delete
                       </Button>

@@ -19,7 +19,7 @@ export default function NoticeTicker({
       <div className="shrink-0 bg-saffron text-navy-950 font-display font-bold text-[11px] sm:text-xs tracking-[0.18em] px-3 sm:px-4 py-2 flex items-center z-10">
         {t(lang, 'noticesLabel')}
       </div>
-      <div className="overflow-hidden flex items-center">
+      <div className="overflow-hidden flex flex-1 min-w-0 items-center">
         <div className="ticker-track">
           {items.map((n, i) => (
             <Link

@@ -142,7 +142,7 @@ export default function AdminDashboard() {
                   : 'No unread enquiries'}
             </span>
             <span className="block text-sm text-slate-500">
-              Visitors ke messages padhein →
+              Read visitor messages →
             </span>
           </span>
         </Link>

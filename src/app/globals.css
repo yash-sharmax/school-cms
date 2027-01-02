@@ -12,6 +12,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--surface);
   color: var(--ink);
   font-family: 'Inter', 'Public Sans', system-ui, -apple-system, sans-serif;
@@ -33,6 +34,10 @@ body {
   background-size: 22px 22px;
 }
 
+/* Hide scrollbars on horizontal nav strips */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* Notice ticker */
 @keyframes ticker-scroll {
   0% { transform: translateX(0); }
@@ -45,6 +50,9 @@ body {
 }
 .ticker-track:hover {
   animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
 }
 
 /* While a navigation is in flight (set by the NavProgress component):
@@ -83,6 +91,9 @@ main {
 }
 
 /* Rich text from the CMS (page bodies) */
+.cms-body { overflow-wrap: break-word; }
+.cms-body img, .cms-body iframe, .cms-body table { max-width: 100%; }
+.cms-body table { display: block; overflow-x: auto; }
 .cms-body p { margin-bottom: 1rem; line-height: 1.8; }
 .cms-body ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; }
 .cms-body li { margin-bottom: 0.35rem; line-height: 1.7; }

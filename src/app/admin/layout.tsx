@@ -126,7 +126,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {MENU_GROUPS.map((group) => (
           <div key={group.heading} className="mb-5 last:mb-0">
             {!iconOnly && (
-              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">
+              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
                 {group.heading}
               </p>
             )}
@@ -252,7 +252,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   Admin
                 </Link>
               </li>
-              <li aria-hidden className="text-slate-300">/</li>
+              <li aria-hidden className="text-slate-400">/</li>
               <li aria-current="page" className="truncate font-bold text-navy-900">
                 {label}
               </li>

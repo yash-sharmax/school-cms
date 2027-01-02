@@ -151,7 +151,7 @@ export default function AdminPagesPage() {
 
           <div className="rounded-lg bg-navy-50/70 border border-navy-100 px-3.5 py-3 space-y-4">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-1.5">
                 <label className="block text-sm font-semibold text-slate-700">
                   Page Title (Hindi)
                 </label>
@@ -171,7 +171,7 @@ export default function AdminPagesPage() {
               />
             </div>
             <div>
-              <div className="flex items-center justify-between gap-3 mb-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-1.5">
                 <label className="block text-sm font-semibold text-slate-700">
                   Page Body (Hindi, HTML allowed)
                 </label>

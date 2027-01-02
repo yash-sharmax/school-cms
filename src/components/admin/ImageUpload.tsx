@@ -69,8 +69,10 @@ export default function ImageUpload({
           <div>
             <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => onChange('')}
-              className="text-sm text-clay font-semibold mt-1.5 hover:underline"
+              className="text-sm text-clay font-semibold mt-1.5 px-2 hover:bg-red-50 hover:text-clay hover:underline"
             >
               Remove
             </Button>

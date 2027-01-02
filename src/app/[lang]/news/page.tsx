@@ -55,7 +55,7 @@ export default async function NewsPage({ params }: { params: { lang: string } })
                     {pick(lang, n.body, n.body_hi)}
                   </p>
                 )}
-                <p className="text-xs text-slate-400 mt-2.5">
+                <p className="text-xs text-slate-500 mt-2.5">
                   {formatDate(n.created_at, lang)}
                   {n.link_url && (
                     <>
