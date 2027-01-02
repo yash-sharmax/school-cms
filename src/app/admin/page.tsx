@@ -71,10 +71,13 @@ export default function AdminDashboard() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl bg-navy-900 px-5 py-5 sm:px-6 texture-dots">
         <div>
-          <h1 className="font-display font-bold text-[28px] text-navy-900">Dashboard</h1>
-          <p className="text-slate-500 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-saffron">
+            School Office Dashboard
+          </p>
+          <h1 className="font-display font-extrabold text-[28px] text-white mt-1">Dashboard</h1>
+          <p className="text-white/80 mt-1 max-w-2xl leading-relaxed">
             The whole website is managed from here. Anything you add or change
             is published on the live site immediately.
           </p>
@@ -82,7 +85,7 @@ export default function AdminDashboard() {
         <Link
           href="/"
           target="_blank"
-          className="rounded-lg bg-navy-700 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-navy-800"
+          className="rounded-lg bg-saffron px-4 py-2.5 font-bold text-navy-950 transition-colors hover:bg-saffron-light"
         >
           View Website ↗
         </Link>
@@ -210,7 +213,7 @@ export default function AdminDashboard() {
                   </span>
                   <span className="block text-sm text-slate-500 truncate">{e.message}</span>
                 </span>
-                <span className="shrink-0 text-xs text-slate-400">
+                <span className="shrink-0 text-xs text-slate-500">
                   {new Date(e.created_at).toLocaleDateString('en-IN', {
                     day: 'numeric',
                     month: 'short',

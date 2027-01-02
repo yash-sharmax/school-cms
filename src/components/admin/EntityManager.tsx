@@ -52,7 +52,7 @@ interface Props {
 }
 
 export const adminInputCls =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-600 transition';
+  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-600 transition';
 
 function Spinner({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -109,6 +109,7 @@ export default function EntityManager({
       .order(orderBy, { ascending: orderBy === 'sort_order' })
       .order('created_at', { ascending: true });
     if (!error && data) { setRows(data as Record<string, unknown>[]); adminCacheSet(`entity:${table}`, data); }
+    else if (error) setMsg(`Could not load: ${error.message}`);
     setLoading(false);
   }, [table, orderBy]);
 
@@ -127,6 +128,7 @@ export default function EntityManager({
     if (reorderable) init.sort_order = rows.length + 1;
     setForm(init);
     setMsg('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function startEdit(row: Record<string, unknown>) {
@@ -149,6 +151,7 @@ export default function EntityManager({
       if (f.hindiKey) payload[f.hindiKey] = form[f.hindiKey] ?? '';
     });
 
+    if (reorderable) payload.sort_order = Number(form.sort_order) || rows.length + 1;
     const { error } = form.id
       ? await supabase.from(table).update(payload).eq('id', form.id as string)
       : await supabase.from(table).insert(payload);
@@ -326,7 +329,7 @@ export default function EntityManager({
       return (
         <div key={f.key}>
           <label className="flex items-center gap-2.5 font-semibold text-[15px] py-2 text-slate-700 cursor-pointer">
-            <Input
+            <input
               type="checkbox"
               checked={Boolean(value)}
               onChange={(e) => setForm({ ...form, [f.key]: e.target.checked })}
@@ -355,6 +358,7 @@ export default function EntityManager({
         <div key={f.key}>
           <Label>{f.label}</Label>
           <select
+            className={adminInputCls}
             value={String(value || '')}
             onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
           >
@@ -387,7 +391,7 @@ export default function EntityManager({
         <Label>{f.label}</Label>
         <Input
           type={f.type === 'date' ? 'date' : f.type === 'number' ? 'number' : 'text'}
-          value={String(value ?? '')}
+          value={f.type === 'date' ? String(value ?? '').slice(0, 10) : String(value ?? '')}
           placeholder={f.placeholder}
           onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
         />
@@ -455,15 +459,23 @@ export default function EntityManager({
             >
               Cancel
             </button>
-            {msg && <p className="font-semibold text-sm text-slate-600">{msg}</p>}
+{msg && (
+              <p className={`rounded-lg px-3 py-2 text-sm font-semibold ${msg.startsWith('Could not') || msg.startsWith('Fill') ? 'bg-red-50 text-red-700 ring-1 ring-red-200' : 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'}`}>
+                {msg}
+              </p>
+            )}
           </div>
         </form>
         </Card>
       )}
-      {!form && msg && <p className="font-semibold mb-4 text-slate-600">{msg}</p>}
+{!form && msg && (
+        <p className={`mb-4 rounded-lg px-4 py-3 font-semibold ${msg.startsWith('Could not') ? 'bg-red-50 text-red-700 ring-1 ring-red-200' : 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'}`}>
+          {msg}
+        </p>
+      )}
 
       {loading ? (
-        <p className="text-slate-400">Loading…</p>
+        <p className="text-slate-500">Loading…</p>
       ) : rows.length === 0 ? (
         <div className="rounded-xl border-2 border-dashed border-slate-300 p-8 text-center text-slate-500 bg-white/60">
           Nothing here yet. Use <strong>+ Add New</strong> to create the
@@ -489,7 +501,7 @@ export default function EntityManager({
                   ? { transform: `translateY(${drag.offset}px) scale(1.015)` }
                   : undefined
               }
-              className={`bg-white rounded-xl border px-3 sm:px-5 py-3.5 flex items-center gap-2 sm:gap-3 transition-shadow ${
+              className={`bg-white rounded-xl border px-3 sm:px-5 py-3.5 flex flex-wrap items-center gap-2 sm:gap-3 transition-shadow ${
                 drag?.id === String(row.id)
                   ? 'relative z-10 border-navy-300 shadow-[0_14px_30px_-10px_rgba(10,35,70,0.35)]'
                   : 'border-slate-200 hover:border-navy-200 hover:shadow-soft'
@@ -518,10 +530,10 @@ export default function EntityManager({
                   </span>
                 </span>
               )}
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[140px] flex-1">
                 <p className="font-semibold text-slate-800 truncate">{listLabel(row)}</p>
                 {listSub && (
-                  <p className="text-sm text-slate-400 truncate">{listSub(row)}</p>
+                  <p className="text-sm text-slate-500 truncate">{listSub(row)}</p>
                 )}
               </div>
               {'is_active' in row && (

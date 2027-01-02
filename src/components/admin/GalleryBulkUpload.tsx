@@ -223,7 +223,7 @@ export default function GalleryBulkUpload({ onDone }: { onDone: () => void }) {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-slate-700 truncate">
                   {item.file.name}
-                  <span className="text-slate-400 font-normal">
+                  <span className="text-slate-500 font-normal">
                     {' '}
                     ({(item.file.size / 1024 / 1024).toFixed(1)} MB)
                   </span>

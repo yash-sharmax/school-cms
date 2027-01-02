@@ -26,7 +26,7 @@ function Field({
     <div>
       <label className="block text-sm font-semibold text-slate-700 mb-1.5">{label}</label>
       {children}
-      {hint && <p className="text-xs text-slate-400 mt-1.5">{hint}</p>}
+      {hint && <p className="text-xs text-slate-500 mt-1.5">{hint}</p>}
     </div>
   );
 }
@@ -93,7 +93,7 @@ export default function AdminAdmissionsPage() {
     );
   }
 
-  if (loading) return <p className="text-slate-400">Loading…</p>;
+  if (loading) return <p className="text-slate-500">Loading…</p>;
 
   return (
     <div>

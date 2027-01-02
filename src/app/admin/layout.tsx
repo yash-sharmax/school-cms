@@ -92,7 +92,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const initials = (email || 'A').trim().charAt(0).toUpperCase();
 
   const sidebarContent = (iconOnly: boolean) => (
-    <div className="flex h-full flex-col bg-navy-950 text-white">
+    <div className="flex h-full flex-col bg-navy-950 text-white shadow-[inset_0_4px_0_0_#f59e0b]">
       {/* Brand */}
       <div className={`flex items-center gap-3 px-4 py-4 ${iconOnly ? 'justify-center px-2' : ''}`}>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-saffron font-display text-sm font-extrabold text-navy-950">
@@ -103,7 +103,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <span className="block truncate font-display text-[15px] font-extrabold leading-tight">
               Bal Vinay Mandir
             </span>
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
               School Admin Panel
             </span>
           </span>
@@ -126,7 +126,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {MENU_GROUPS.map((group) => (
           <div key={group.heading} className="mb-5 last:mb-0">
             {!iconOnly && (
-              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
+              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">
                 {group.heading}
               </p>
             )}
@@ -152,7 +152,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     {active && (
                       <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r bg-saffron" aria-hidden />
                     )}
-                    <span className={active ? 'text-saffron' : 'text-white/55'}>
+                    <span className={active ? 'text-saffron' : 'text-white/70'}>
                       <AdminMark label={m.label} />
                     </span>
                     {!iconOnly && <span className="truncate">{m.label}</span>}
@@ -173,7 +173,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </span>
             <span className="min-w-0">
               <span className="block text-[13px] font-semibold leading-tight">Administrator</span>
-              <span className="block truncate text-xs text-white/55">{email || '…'}</span>
+              <span className="block truncate text-xs text-white/70">{email || '…'}</span>
             </span>
           </div>
         )}
@@ -269,10 +269,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          {ready ? children : <p className="text-slate-400">Checking sign-in…</p>}
+          {ready ? children : <p className="text-slate-500">Checking sign-in…</p>}
         </main>
 
-        <footer className="border-t border-slate-200 bg-white px-4 py-3 text-center text-xs text-slate-400 sm:px-6">
+        <footer className="border-t border-slate-200 bg-white px-4 py-3 text-center text-xs text-slate-500 sm:px-6">
           School CMS Admin — changes publish on the live website immediately.
         </footer>
       </div>

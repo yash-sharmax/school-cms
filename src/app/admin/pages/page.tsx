@@ -125,7 +125,7 @@ export default function AdminPagesPage() {
       </div>
 
       {loading ? (
-        <p className="text-slate-400">Loading…</p>
+        <p className="text-slate-500">Loading…</p>
       ) : (
         <form
           onSubmit={save}
@@ -190,7 +190,7 @@ export default function AdminPagesPage() {
                 placeholder="Hindi body (optional — English is shown if left blank)"
                 className="font-mono text-sm"
               />
-              <p className="text-xs text-slate-400 mt-1.5">
+              <p className="text-xs text-slate-500 mt-1.5">
                 Hindi text is auto-generated and fully editable — always review
                 it before saving. If a Hindi field is left blank, visitors see
                 the English text.

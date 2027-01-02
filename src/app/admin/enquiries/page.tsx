@@ -20,11 +20,12 @@ export default function AdminEnquiriesPage() {
   const load = useCallback(async () => {
     setLoading(true);
     const supabase = getBrowserClient();
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('enquiries')
       .select('*')
       .order('created_at', { ascending: false });
     if (data) setItems(data as Enquiry[]);
+    if (error) setMsg(`Could not load enquiries: ${error.message}`);
     setLoading(false);
   }, []);
 
@@ -34,11 +35,12 @@ export default function AdminEnquiriesPage() {
 
   async function toggleRead(item: Enquiry) {
     const supabase = getBrowserClient();
-    await supabase
+    const { error } = await supabase
       .from('enquiries')
       .update({ is_read: !item.is_read })
       .eq('id', item.id);
-    load();
+    if (error) setMsg(`Could not update: ${error.message}`);
+    else load();
   }
 
   async function remove(item: Enquiry) {
@@ -72,7 +74,7 @@ export default function AdminEnquiriesPage() {
       {msg && <p className="font-semibold text-sm text-slate-600 mb-4">{msg}</p>}
 
       {loading ? (
-        <p className="text-slate-400">Loading…</p>
+        <p className="text-slate-500">Loading…</p>
       ) : items.length === 0 ? (
         <div className="rounded-xl border-2 border-dashed border-slate-300 p-8 text-center text-slate-500 bg-white/60">
           No enquiries yet.
@@ -96,7 +98,7 @@ export default function AdminEnquiriesPage() {
                       </span>
                     )}
                   </p>
-                  <p className="text-sm text-slate-400 flex items-center gap-1.5 flex-wrap">
+                  <p className="text-sm text-slate-600 flex items-center gap-1.5 flex-wrap break-all">
                     <AdminMark label="Enquiries" className="w-3.5 h-3.5 shrink-0" /> {item.email}
                     {item.phone && (
                       <span className="inline-flex items-center gap-1">
@@ -152,7 +154,7 @@ export default function AdminEnquiriesPage() {
                   )}
                 </div>
               </div>
-              <p className="mt-3 text-slate-600 leading-relaxed whitespace-pre-wrap">
+              <p className="mt-3 text-slate-700 leading-relaxed whitespace-pre-wrap break-words">
                 {item.message}
               </p>
             </li>

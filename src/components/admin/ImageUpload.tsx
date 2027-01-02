@@ -93,7 +93,7 @@ export default function ImageUpload({
           className="hidden"
           onChange={onSelect}
         />
-        <span className="text-sm text-slate-400">
+        <span className="text-sm text-slate-500">
           {video ? 'Video (mp4, webm), up to 100 MB.' : 'Image, up to 10 MB.'}
         </span>
       </div>
@@ -106,7 +106,7 @@ export default function ImageUpload({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="…or paste a direct URL here"
-        className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-600"
+        className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-600"
       />
     </div>
   );

@@ -157,7 +157,7 @@ export default function AdminSettingsPage() {
     }
   }
 
-  if (loading) return <p className="text-slate-400">Loading…</p>;
+  if (loading) return <p className="text-slate-500">Loading…</p>;
 
   const cardCls = 'bg-white rounded-xl border border-slate-200 shadow-card p-5 sm:p-6';
 
@@ -178,7 +178,7 @@ export default function AdminSettingsPage() {
             value={form.logo_url || ''}
             onChange={(url) => setForm({ ...form, logo_url: url })}
           />
-          <p className="text-sm text-slate-400 mt-2">
+          <p className="text-sm text-slate-500 mt-2">
             If no logo is uploaded, a monogram with the school&apos;s initials
             is shown instead.
           </p>
@@ -194,7 +194,7 @@ export default function AdminSettingsPage() {
             onChange={(e) => setForm({ ...form, about_short: e.target.value })}
             
           />
-          <p className="text-sm text-slate-400 mt-2">
+          <p className="text-sm text-slate-500 mt-2">
             Shown in the About section of the homepage and in the footer.
           </p>
         </div>
@@ -278,7 +278,7 @@ export default function AdminSettingsPage() {
               ))}
             </div>
             {group === 'Map & Social' && (
-              <p className="text-sm text-slate-400 mt-3">
+              <p className="text-sm text-slate-500 mt-3">
                 The map is generated from the Google Maps Search Query — just
                 write the school name and area (for example
                 &quot;Bal Vinay Mandir, Nehru Park Road, Indore&quot;). The Map
@@ -300,7 +300,7 @@ export default function AdminSettingsPage() {
             hide just that block on the homepage. Changes apply when you press
             Save Settings.
           </p>
-          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400 mb-2">
+          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500 mb-2">
             Pages
           </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-5">
@@ -313,7 +313,7 @@ export default function AdminSettingsPage() {
               />
             ))}
           </div>
-          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400 mb-2">
+          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500 mb-2">
             Homepage sections
           </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">

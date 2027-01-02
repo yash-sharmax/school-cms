@@ -11,9 +11,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-navy-700 text-white shadow-soft hover:bg-navy-800 active:translate-y-px [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]',
+          'bg-navy-700 text-white shadow-soft hover:bg-navy-800 active:translate-y-px rounded-xl',
         saffron:
-          'bg-saffron text-navy-950 shadow-soft hover:bg-saffron-light hover:-translate-y-0.5 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]',
+          'bg-saffron text-navy-950 shadow-soft hover:bg-saffron-light hover:-translate-y-0.5 rounded-xl',
         outline:
           'border border-navy-200 bg-white text-navy-800 rounded-xl hover:border-navy-600 hover:bg-navy-50',
         ghost: 'text-navy-800 rounded-xl hover:bg-navy-50',

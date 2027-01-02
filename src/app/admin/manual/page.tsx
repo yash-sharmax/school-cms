@@ -406,7 +406,7 @@ export default function AdminManualPage() {
         </Section>
       </div>
 
-      <p className="text-sm text-slate-400 mt-6">
+      <p className="text-sm text-slate-500 mt-6">
         Tip: bookmark this page. You can also open the{' '}
         <Link href="/admin" className="text-navy-700 font-medium hover:underline">
           Dashboard
