@@ -29,7 +29,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   city: 'Indore',
   state: 'Madhya Pradesh',
   pincode: '452003',
-  map_query: 'School of Excellence Bal Vinay Mandir, Nehru Park Road, Vallabh Nagar, Indore',
+  map_query: 'Government Bal Vinay Mandir Higher Secondary School, Park Road, Pardesipura, opposite SGSITS, Indore 452003',
   map_embed_url: '',
   facebook_url: '',
   instagram_url: '',

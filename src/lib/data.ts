@@ -286,6 +286,16 @@ export async function getFacilities(lang: Lang = 'en'): Promise<Facility[]> {
 // the school's name + address + city from settings.
 export function mapQuery(settings: SiteSettings): string {
   const q = (settings.map_query || '').trim();
+  // Legacy seeded query pinned the wrong place on Google Maps (several
+  // similarly named Bal Vinay Mandir schools exist in Indore). The Govt
+  // Excellence school is on Park Road, Pardesipura, opposite SGSITS.
+  // An admin can still override by saving any other map query / embed URL.
+  if (
+    q ===
+    'School of Excellence Bal Vinay Mandir, Nehru Park Road, Vallabh Nagar, Indore'
+  ) {
+    return 'Government Bal Vinay Mandir Higher Secondary School, Park Road, Pardesipura, opposite SGSITS, Indore 452003';
+  }
   if (q) return q;
   return [settings.school_name, settings.address, settings.city]
     .filter(Boolean)

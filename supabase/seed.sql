@@ -59,7 +59,7 @@ insert into public.site_settings (
   'Indore',
   'Madhya Pradesh',
   '452003',
-  'School of Excellence Bal Vinay Mandir, Nehru Park Road, Vallabh Nagar, Indore',
+  'Government Bal Vinay Mandir Higher Secondary School, Park Road, Pardesipura, opposite SGSITS, Indore 452003',
   '',
   '', '', '', '',
   '',  -- PLACEHOLDER: see history note in About page
