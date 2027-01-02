@@ -17,6 +17,7 @@ export async function POST() {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
   revalidateTag('ebvm-data');
-  revalidatePath('/', 'layout');
+  revalidatePath('/en', 'layout');
+  revalidatePath('/hi', 'layout');
   return NextResponse.json({ ok: true });
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import NavProgress from '@/components/NavProgress';
-import { getLang } from '@/lib/lang';
 import './globals.css';
 
 const SITE_URL = 'https://school-cms-mauve.vercel.app';
@@ -62,9 +61,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const lang = getLang();
   return (
-    <html lang={lang === 'hi' ? 'hi' : 'en'}>
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

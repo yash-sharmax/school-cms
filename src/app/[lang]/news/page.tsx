@@ -11,7 +11,6 @@ import {
   pageVisible,
 } from '@/lib/data';
 import { pick, t } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -20,14 +19,14 @@ export const metadata: Metadata = {
 };
 
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export default async function NewsPage() {
-  const lang = getLang();
+export default async function NewsPage({ params }: { params: { lang: string } }) {
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
   const [notices, news, settings] = await Promise.all([
-    getNotices(),
-    getNews(),
-    getSettings(),
+    getNotices(undefined, lang),
+    getNews(undefined, lang),
+    getSettings(lang),
   ]);
   if (!pageVisible(settings, 'news')) return <PageUnavailable lang={lang} />;
 

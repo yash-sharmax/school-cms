@@ -4,7 +4,6 @@ import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getPageContent, getSettings, pageVisible } from '@/lib/data';
 import { pick, t } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -13,13 +12,13 @@ export const metadata: Metadata = {
 };
 
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export default async function AdmissionsPage() {
-  const lang = getLang();
+export default async function AdmissionsPage({ params }: { params: { lang: string } }) {
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
   const [page, settings] = await Promise.all([
-    getPageContent('admissions'),
-    getSettings(),
+    getPageContent('admissions', lang),
+    getSettings(lang),
   ]);
   if (!pageVisible(settings, 'admissions')) return <PageUnavailable lang={lang} />;
 

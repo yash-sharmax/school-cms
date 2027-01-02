@@ -21,25 +21,24 @@ import {
   pageVisible,
 } from '@/lib/data';
 import { pick, t } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 const cardCls =
   'rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift';
 
-export default async function HomePage() {
-  const lang = getLang();
+export default async function HomePage({ params }: { params: { lang: string } }) {
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
   const [settings, slides, notices, news, events, gallery, teachers, facilities] =
     await Promise.all([
-      getSettings(),
-      getHeroSlides(),
-      getNotices(5),
-      getNews(3),
-      getEvents(3),
-      getGallery(6),
-      getTeachers(4),
-      getFacilities(),
+      getSettings(lang),
+      getHeroSlides(lang),
+      getNotices(5, lang),
+      getNews(3, lang),
+      getEvents(3, lang),
+      getGallery(6, lang),
+      getTeachers(4, lang),
+      getFacilities(lang),
     ]);
 
   const s = settings; // visibility shortcuts
@@ -89,18 +88,18 @@ export default async function HomePage() {
       {/* Notices + News */}
       {(s.show_section_notices || s.show_section_news) && (
         <section className="bg-navy-50/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-12 gap-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-2 gap-10 lg:gap-12 items-stretch">
             {s.show_section_notices && (
-              <div className="lg:col-span-5">
+              <div className="flex flex-col">
                 <SectionHeading
                   kicker={t(lang, 'noticeBoard')}
                   title={t(lang, 'latestNoticesTitle')}
                   linkHref={pageVisible(s, 'news') ? '/news' : undefined}
                   linkLabel={t(lang, 'allNotices')}
                 />
-                <ul className="space-y-3.5">
+                <ul className="flex-1 flex flex-col rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 overflow-hidden divide-y divide-slate-100">
                   {notices.map((n) => (
-                    <li key={n.id} className={`${cardCls} p-5`}>
+                    <li key={n.id} className="flex-1 flex items-center p-5 sm:p-6 transition-colors hover:bg-navy-50/60">
                       <div className="flex items-start gap-3">
                         <span className="leading-none mt-0.5 shrink-0">
                           {n.is_pinned ? (
@@ -134,40 +133,41 @@ export default async function HomePage() {
                     </li>
                   ))}
                   {notices.length === 0 && (
-                    <li className="text-slate-500">{t(lang, 'noNotices')}</li>
+                    <li className="flex-1 flex items-center p-6 text-slate-500">{t(lang, 'noNotices')}</li>
                   )}
                 </ul>
               </div>
             )}
 
             {s.show_section_news && (
-              <div className={s.show_section_notices ? 'lg:col-span-7' : 'lg:col-span-12'}>
+              <div className={`flex flex-col ${s.show_section_notices ? '' : 'lg:col-span-2'}`}>
                 <SectionHeading
                   kicker={t(lang, 'campusNews')}
                   title={t(lang, 'newsAndStories')}
                   linkHref={pageVisible(s, 'news') ? '/news' : undefined}
                   linkLabel={t(lang, 'allNews')}
                 />
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="flex-1 grid sm:grid-cols-2 gap-5">
                   {news.map((item, i) => (
-                    <article key={item.id} className={`${cardCls} ${i === 0 ? 'sm:col-span-2' : ''}`}>
+                    <article key={item.id} className={`${cardCls} flex flex-col h-full ${i === 0 ? 'sm:col-span-2' : ''}`}>
                       {item.image_url && (
                         <Image
                           src={item.image_url}
                           alt={pick(lang, item.title, item.title_hi)}
                           width={1200}
                           height={600}
-                          className={`w-full object-cover ${i === 0 ? 'h-60' : 'h-44'}`}
+                          sizes={i === 0 ? '(max-width: 1024px) 100vw, 620px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px'}
+                          className={`w-full object-cover shrink-0 ${i === 0 ? 'h-56 sm:h-60' : 'h-40'}`}
                         />
                       )}
-                      <div className="p-6">
+                      <div className="p-6 flex flex-col flex-1">
                         <p className="text-[11px] font-bold text-saffron-dark tracking-[0.14em] uppercase">
                           {formatDate(item.publish_date, lang)}
                         </p>
                         <h3 className="font-display font-bold text-[22px] mt-2 leading-snug text-navy-900">
                           {pick(lang, item.title, item.title_hi)}
                         </h3>
-                        <p className="text-sm text-slate-500 mt-2.5 leading-relaxed">
+                        <p className="text-sm text-slate-500 mt-2.5 leading-relaxed line-clamp-3">
                           {pick(lang, item.excerpt, item.excerpt_hi)}
                         </p>
                       </div>

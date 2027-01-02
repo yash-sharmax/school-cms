@@ -4,7 +4,6 @@ import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
 import { formatDate, getEvents, getSettings, pageVisible } from '@/lib/data';
 import { pick, t, type Lang } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -13,11 +12,11 @@ export const metadata: Metadata = {
 };
 
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export default async function EventsPage() {
-  const lang = getLang();
-  const [events, settings] = await Promise.all([getEvents(), getSettings()]);
+export default async function EventsPage({ params }: { params: { lang: string } }) {
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
+  const [events, settings] = await Promise.all([getEvents(undefined, lang), getSettings(lang)]);
   if (!pageVisible(settings, 'events')) return <PageUnavailable lang={lang} />;
 
   const today = new Date().toISOString().slice(0, 10);

@@ -4,7 +4,6 @@ import PageShell from '@/components/PageShell';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getSettings, mapEmbedSrc, mapSearchUrl, pageVisible } from '@/lib/data';
 import { t } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -13,11 +12,11 @@ export const metadata: Metadata = {
 };
 
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export default async function ContactPage() {
-  const lang = getLang();
-  const settings = await getSettings();
+export default async function ContactPage({ params }: { params: { lang: string } }) {
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
+  const settings = await getSettings(lang);
   if (!pageVisible(settings, 'contact')) return <PageUnavailable lang={lang} />;
 
   return (

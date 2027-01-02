@@ -7,6 +7,25 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase/config';
 // Supabase session fresh. If Supabase is not configured yet, admin pages
 // simply redirect to the login screen instead of crashing.
 export async function middleware(request: NextRequest) {
+  // Public pages are pre-rendered per language (/en/..., /hi/...) and
+  // served from the CDN. Visitors keep clean URLs (/about); rewrite
+  // to the variant matching their lang cookie (EN | हिंदी toggle).
+  const { pathname } = request.nextUrl;
+  if (!pathname.startsWith('/admin')) {
+    if (
+      pathname.startsWith('/en/') ||
+      pathname === '/en' ||
+      pathname.startsWith('/hi/') ||
+      pathname === '/hi'
+    ) {
+      return NextResponse.next();
+    }
+    const lang = request.cookies.get('lang')?.value === 'hi' ? 'hi' : 'en';
+    const url = request.nextUrl.clone();
+    url.pathname = `/${lang}${pathname === '/' ? '' : pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
   let response = NextResponse.next({ request });
 
   try {
@@ -70,5 +89,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: [
+    '/admin/:path*',
+    '/((?!_next/|api/|auth/|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)',
+  ],
 };

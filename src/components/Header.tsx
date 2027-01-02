@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pick, t, type Lang, type UiKey } from '@/lib/i18n';
 import { pageVisible } from '@/lib/visibility';
 import { Button } from './ui/button';
@@ -57,7 +57,8 @@ export default function Header({
   settings: SiteSettings;
   lang: Lang;
 }) {
-  const pathname = usePathname();
+  const pathname = (usePathname() || '/').replace(/^\/(en|hi)(?=\/|$)/, '') || '/';
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const [open, setOpen] = useState(false);
 
 

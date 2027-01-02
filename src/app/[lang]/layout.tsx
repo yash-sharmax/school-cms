@@ -2,17 +2,26 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import NoticeTicker from '@/components/NoticeTicker';
 import { getNotices, getSettings } from '@/lib/data';
-import { getLang } from '@/lib/lang';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
+
+// Both language variants are pre-rendered and served from the CDN;
+// the middleware rewrites clean URLs (/about) to /en/about or
+// /hi/about using the visitor's lang cookie.
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'hi' }];
+}
+export const dynamicParams = false;
 
 export default async function SiteLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: { lang: string };
 }) {
-  const lang = getLang();
-  const [settings, notices] = await Promise.all([getSettings(), getNotices(8)]);
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
+  const [settings, notices] = await Promise.all([getSettings(lang), getNotices(8, lang)]);
   // Structured data (schema.org) so search engines can identify the
   // school, its address and location unambiguously.
   const jsonLd = {

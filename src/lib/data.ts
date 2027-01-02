@@ -9,7 +9,7 @@ import {
   FALLBACK_SETTINGS,
   FALLBACK_TEACHERS,
 } from './fallback';
-import { getLang } from './lang';
+import type { Lang } from './i18n';
 import { unstable_cache } from 'next/cache';
 import {
   localizeEvents,
@@ -46,10 +46,11 @@ import type {
 // src/lib/visibility.ts, which has no server-only imports.
 async function localized<T>(
   value: T,
-  apply: (value: T) => Promise<T>
+  apply: (value: T) => Promise<T>,
+  lang: Lang = 'en'
 ): Promise<T> {
   try {
-    if (getLang() !== 'hi') return value;
+    if (lang !== 'hi') return value;
     return await apply(value);
   } catch {
     return value;
@@ -253,32 +254,32 @@ function cached<T>(key: string, loader: () => Promise<T>): Promise<T> {
   })();
 }
 
-export async function getSettings(): Promise<SiteSettings> {
-  return localized(await cached('settings', loadSettings), localizeSettings);
+export async function getSettings(lang: Lang = 'en'): Promise<SiteSettings> {
+  return localized(await cached('settings', loadSettings), localizeSettings, lang);
 }
-export async function getPageContent(slug: string): Promise<PageContent> {
-  return localized(await cached(`page:${slug}`, () => loadPageContent(slug)), localizePageContent);
+export async function getPageContent(slug: string, lang: Lang = 'en'): Promise<PageContent> {
+  return localized(await cached(`page:${slug}`, () => loadPageContent(slug)), localizePageContent, lang);
 }
-export async function getHeroSlides(): Promise<HeroSlide[]> {
-  return localized(await cached('hero', loadHeroSlides), localizeHeroSlides);
+export async function getHeroSlides(lang: Lang = 'en'): Promise<HeroSlide[]> {
+  return localized(await cached('hero', loadHeroSlides), localizeHeroSlides, lang);
 }
-export async function getNotices(limit?: number): Promise<Notice[]> {
-  return localized(await cached(`notices:${limit ?? 'all'}`, () => loadNotices(limit)), localizeNotices);
+export async function getNotices(limit?: number, lang: Lang = 'en'): Promise<Notice[]> {
+  return localized(await cached(`notices:${limit ?? 'all'}`, () => loadNotices(limit)), localizeNotices, lang);
 }
-export async function getNews(limit?: number): Promise<NewsItem[]> {
-  return localized(await cached(`news:${limit ?? 'all'}`, () => loadNews(limit)), localizeNews);
+export async function getNews(limit?: number, lang: Lang = 'en'): Promise<NewsItem[]> {
+  return localized(await cached(`news:${limit ?? 'all'}`, () => loadNews(limit)), localizeNews, lang);
 }
-export async function getEvents(limit?: number): Promise<SchoolEvent[]> {
-  return localized(await cached(`events:${limit ?? 'all'}`, () => loadEvents(limit)), localizeEvents);
+export async function getEvents(limit?: number, lang: Lang = 'en'): Promise<SchoolEvent[]> {
+  return localized(await cached(`events:${limit ?? 'all'}`, () => loadEvents(limit)), localizeEvents, lang);
 }
-export async function getGallery(limit?: number): Promise<GalleryImage[]> {
-  return localized(await cached(`gallery:${limit ?? 'all'}`, () => loadGallery(limit)), localizeGallery);
+export async function getGallery(limit?: number, lang: Lang = 'en'): Promise<GalleryImage[]> {
+  return localized(await cached(`gallery:${limit ?? 'all'}`, () => loadGallery(limit)), localizeGallery, lang);
 }
-export async function getTeachers(limit?: number): Promise<Teacher[]> {
-  return localized(await cached(`teachers:${limit ?? 'all'}`, () => loadTeachers(limit)), localizeTeachers);
+export async function getTeachers(limit?: number, lang: Lang = 'en'): Promise<Teacher[]> {
+  return localized(await cached(`teachers:${limit ?? 'all'}`, () => loadTeachers(limit)), localizeTeachers, lang);
 }
-export async function getFacilities(): Promise<Facility[]> {
-  return localized(await cached('facilities', loadFacilities), localizeFacilities);
+export async function getFacilities(lang: Lang = 'en'): Promise<Facility[]> {
+  return localized(await cached('facilities', loadFacilities), localizeFacilities, lang);
 }
 
 // The search text used for the map: the admin's map_query if set, otherwise

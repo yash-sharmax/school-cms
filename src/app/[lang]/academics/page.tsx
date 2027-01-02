@@ -3,7 +3,6 @@ import { sanitizeCmsHtml } from '@/lib/sanitize';
 import PageUnavailable from '@/components/PageUnavailable';
 import { getPageContent, getSettings, pageVisible } from '@/lib/data';
 import { pick, t } from '@/lib/i18n';
-import { getLang } from '@/lib/lang';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -12,13 +11,13 @@ export const metadata: Metadata = {
 };
 
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export default async function AcademicsPage() {
-  const lang = getLang();
+export default async function AcademicsPage({ params }: { params: { lang: string } }) {
+  const lang = params.lang === 'hi' ? 'hi' : 'en';
   const [page, settings] = await Promise.all([
-    getPageContent('academics'),
-    getSettings(),
+    getPageContent('academics', lang),
+    getSettings(lang),
   ]);
   if (!pageVisible(settings, 'academics')) return <PageUnavailable lang={lang} />;
 
