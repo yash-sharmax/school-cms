@@ -88,9 +88,9 @@ export default async function HomePage({ params }: { params: { lang: string } })
       {/* Notices + News */}
       {(s.show_section_notices || s.show_section_news) && (
         <section className="bg-navy-50/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 space-y-16 lg:space-y-20">
             {s.show_section_notices && (
-              <div className={s.show_section_news ? 'lg:col-span-5' : 'lg:col-span-7'}>
+              <div>
                 <SectionHeading
                   kicker={t(lang, 'noticeBoard')}
                   title={t(lang, 'latestNoticesTitle')}
@@ -99,97 +99,83 @@ export default async function HomePage({ params }: { params: { lang: string } })
                 />
                 <ul className="rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 overflow-hidden divide-y divide-slate-100">
                   {notices.map((n) => (
-                    <li key={n.id} className="p-5 sm:p-6 transition-colors hover:bg-navy-50/60">
-                      <div className="flex items-start gap-3">
-                        <span className="leading-none mt-0.5 shrink-0">
-                          {n.is_pinned ? (
-                            <span className="text-saffron-dark"><Mark name="pin" className="w-5 h-5" /></span>
-                          ) : (
-                            <span className="text-navy-600"><Mark name="file" className="w-5 h-5" /></span>
-                          )}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="font-bold leading-snug">
-                            {pick(lang, n.title, n.title_hi)}
-                          </p>
-                          <p className="text-xs text-slate-400 mt-1.5">
-                            {formatDate(n.created_at, lang)}
-                            {n.link_url && (
-                              <>
-                                {' • '}
-                                <a
-                                  href={externalHref(n.link_url)}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-navy-700 font-semibold underline underline-offset-2"
-                                >
-                                  {t(lang, 'viewDownload')}
-                                </a>
-                              </>
-                            )}
-                          </p>
-                        </div>
+                    <li
+                      key={n.id}
+                      className="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-5 sm:px-7 py-5 transition-colors hover:bg-navy-50/60"
+                    >
+                      <span
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                          n.is_pinned ? 'bg-saffron/15 text-saffron-dark' : 'bg-navy-50 text-navy-700'
+                        }`}
+                      >
+                        <Mark name={n.is_pinned ? 'pin' : 'file'} className="w-5 h-5" />
+                      </span>
+                      <p className="font-bold leading-snug text-navy-900 min-w-0">
+                        {pick(lang, n.title, n.title_hi)}
+                      </p>
+                      <div className="col-start-2 sm:col-start-auto sm:text-right shrink-0">
+                        <p className="text-sm text-slate-400 whitespace-nowrap">
+                          {formatDate(n.created_at, lang)}
+                        </p>
+                        {n.link_url && (
+                          <a
+                            href={externalHref(n.link_url)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-sm text-navy-700 font-semibold underline underline-offset-2 whitespace-nowrap"
+                          >
+                            {t(lang, 'viewDownload')}
+                          </a>
+                        )}
                       </div>
                     </li>
                   ))}
                   {notices.length === 0 && (
-                    <li className="p-6 text-slate-500">{t(lang, 'noNotices')}</li>
+                    <li className="px-7 py-6 text-slate-500">{t(lang, 'noNotices')}</li>
                   )}
                 </ul>
-                {notices.length <= 2 && pageVisible(s, 'contact') && (
-                  <div className="mt-5 rounded-2xl bg-navy-800 text-white p-6 sm:p-7 shadow-card">
-                    <div className="flex items-start gap-4">
-                      <span className="text-saffron shrink-0 mt-0.5">
-                        <Mark name="gradCap" className="w-8 h-8" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-display font-bold text-xl leading-snug">
-                          {t(lang, 'admissionsOpen')}
-                        </p>
-                        <p className="text-sm text-navy-100/90 mt-1.5 leading-relaxed">
-                          {t(lang, 'haveAQuestion')}
-                        </p>
-                        <Link
-                          href="/contact"
-                          className="inline-block mt-4 rounded-full bg-saffron text-navy-900 font-bold px-5 py-2.5 text-sm hover:bg-saffron-dark hover:text-white transition-colors"
-                        >
-                          {t(lang, 'contactTheOffice')} →
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             )}
 
             {s.show_section_news && (
-              <div className={s.show_section_notices ? 'lg:col-span-7' : 'lg:col-span-12'}>
+              <div>
                 <SectionHeading
                   kicker={t(lang, 'campusNews')}
                   title={t(lang, 'newsAndStories')}
                   linkHref={pageVisible(s, 'news') ? '/news' : undefined}
                   linkLabel={t(lang, 'allNews')}
                 />
-                <div className="grid sm:grid-cols-2 gap-5 items-stretch">
-                  {news.map((item, i) => {
-                    const featured = news.length >= 3 && i === 0;
-                    return (
-                    <article key={item.id} className={`${cardCls} flex flex-col h-full ${featured || news.length === 1 ? 'sm:col-span-2' : ''}`}>
-                      {item.image_url && (
+                <div
+                  className={`grid gap-6 items-stretch ${
+                    news.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'
+                  }`}
+                >
+                  {news.map((item) => (
+                    <article
+                      key={item.id}
+                      className={`${cardCls} flex flex-col h-full ${
+                        news.length === 1 ? 'sm:col-span-2 max-w-2xl mx-auto w-full' : ''
+                      }`}
+                    >
+                      {item.image_url ? (
                         <Image
                           src={item.image_url}
                           alt={pick(lang, item.title, item.title_hi)}
                           width={1200}
                           height={600}
-                          sizes={featured || news.length === 1 ? '(max-width: 1024px) 100vw, 700px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px'}
-                          className={`w-full object-cover shrink-0 ${featured || news.length === 1 ? 'h-52 sm:h-56' : 'h-40'}`}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                          className="w-full h-48 object-cover shrink-0"
                         />
+                      ) : (
+                        <div className="w-full h-48 shrink-0 bg-navy-50 flex items-center justify-center text-navy-300">
+                          <Mark name="newspaper" className="w-12 h-12" />
+                        </div>
                       )}
                       <div className="p-6 flex flex-col flex-1">
                         <p className="text-[11px] font-bold text-saffron-dark tracking-[0.14em] uppercase">
                           {formatDate(item.publish_date, lang)}
                         </p>
-                        <h3 className="font-display font-bold text-[22px] mt-2 leading-snug text-navy-900">
+                        <h3 className="font-display font-bold text-xl mt-2 leading-snug text-navy-900 line-clamp-2">
                           {pick(lang, item.title, item.title_hi)}
                         </h3>
                         <p className="text-sm text-slate-500 mt-2.5 leading-relaxed line-clamp-3">
@@ -197,8 +183,7 @@ export default async function HomePage({ params }: { params: { lang: string } })
                         </p>
                       </div>
                     </article>
-                    );
-                  })}
+                  ))}
                   {news.length === 0 && (
                     <p className="text-slate-500">{t(lang, 'noNews')}</p>
                   )}
