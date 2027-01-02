@@ -88,18 +88,18 @@ export default async function HomePage({ params }: { params: { lang: string } })
       {/* Notices + News */}
       {(s.show_section_notices || s.show_section_news) && (
         <section className="bg-navy-50/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-2 gap-10 lg:gap-12 items-stretch">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {s.show_section_notices && (
-              <div className="flex flex-col">
+              <div className={s.show_section_news ? 'lg:col-span-5' : 'lg:col-span-7'}>
                 <SectionHeading
                   kicker={t(lang, 'noticeBoard')}
                   title={t(lang, 'latestNoticesTitle')}
                   linkHref={pageVisible(s, 'news') ? '/news' : undefined}
                   linkLabel={t(lang, 'allNotices')}
                 />
-                <ul className="flex-1 flex flex-col rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 overflow-hidden divide-y divide-slate-100">
+                <ul className="rounded-2xl bg-white shadow-card ring-1 ring-slate-900/5 overflow-hidden divide-y divide-slate-100">
                   {notices.map((n) => (
-                    <li key={n.id} className="flex-1 flex items-center p-5 sm:p-6 transition-colors hover:bg-navy-50/60">
+                    <li key={n.id} className="p-5 sm:p-6 transition-colors hover:bg-navy-50/60">
                       <div className="flex items-start gap-3">
                         <span className="leading-none mt-0.5 shrink-0">
                           {n.is_pinned ? (
@@ -133,31 +133,56 @@ export default async function HomePage({ params }: { params: { lang: string } })
                     </li>
                   ))}
                   {notices.length === 0 && (
-                    <li className="flex-1 flex items-center p-6 text-slate-500">{t(lang, 'noNotices')}</li>
+                    <li className="p-6 text-slate-500">{t(lang, 'noNotices')}</li>
                   )}
                 </ul>
+                {notices.length <= 2 && pageVisible(s, 'contact') && (
+                  <div className="mt-5 rounded-2xl bg-navy-800 text-white p-6 sm:p-7 shadow-card">
+                    <div className="flex items-start gap-4">
+                      <span className="text-saffron shrink-0 mt-0.5">
+                        <Mark name="gradCap" className="w-8 h-8" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display font-bold text-xl leading-snug">
+                          {t(lang, 'admissionsOpen')}
+                        </p>
+                        <p className="text-sm text-navy-100/90 mt-1.5 leading-relaxed">
+                          {t(lang, 'haveAQuestion')}
+                        </p>
+                        <Link
+                          href="/contact"
+                          className="inline-block mt-4 rounded-full bg-saffron text-navy-900 font-bold px-5 py-2.5 text-sm hover:bg-saffron-dark hover:text-white transition-colors"
+                        >
+                          {t(lang, 'contactTheOffice')} →
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
             {s.show_section_news && (
-              <div className={`flex flex-col ${s.show_section_notices ? '' : 'lg:col-span-2'}`}>
+              <div className={s.show_section_notices ? 'lg:col-span-7' : 'lg:col-span-12'}>
                 <SectionHeading
                   kicker={t(lang, 'campusNews')}
                   title={t(lang, 'newsAndStories')}
                   linkHref={pageVisible(s, 'news') ? '/news' : undefined}
                   linkLabel={t(lang, 'allNews')}
                 />
-                <div className="flex-1 grid sm:grid-cols-2 gap-5">
-                  {news.map((item, i) => (
-                    <article key={item.id} className={`${cardCls} flex flex-col h-full ${i === 0 ? 'sm:col-span-2' : ''}`}>
+                <div className="grid sm:grid-cols-2 gap-5 items-stretch">
+                  {news.map((item, i) => {
+                    const featured = news.length >= 3 && i === 0;
+                    return (
+                    <article key={item.id} className={`${cardCls} flex flex-col h-full ${featured || news.length === 1 ? 'sm:col-span-2' : ''}`}>
                       {item.image_url && (
                         <Image
                           src={item.image_url}
                           alt={pick(lang, item.title, item.title_hi)}
                           width={1200}
                           height={600}
-                          sizes={i === 0 ? '(max-width: 1024px) 100vw, 620px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px'}
-                          className={`w-full object-cover shrink-0 ${i === 0 ? 'h-56 sm:h-60' : 'h-40'}`}
+                          sizes={featured || news.length === 1 ? '(max-width: 1024px) 100vw, 700px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px'}
+                          className={`w-full object-cover shrink-0 ${featured || news.length === 1 ? 'h-52 sm:h-56' : 'h-40'}`}
                         />
                       )}
                       <div className="p-6 flex flex-col flex-1">
@@ -172,7 +197,8 @@ export default async function HomePage({ params }: { params: { lang: string } })
                         </p>
                       </div>
                     </article>
-                  ))}
+                    );
+                  })}
                   {news.length === 0 && (
                     <p className="text-slate-500">{t(lang, 'noNews')}</p>
                   )}
